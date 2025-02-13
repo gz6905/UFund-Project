@@ -5,10 +5,10 @@ An online U-Fund system built in Java **21** and ___ _replace with other platfor
   
 ## Team
 
-- MEMBER1
-- MEMBER2
-- MEMBER3
-- MEMBER4
+- Logan Costa (lec8284@rit.edu)
+- George Zhang (gz6905@rit.edu)
+- Jackson Fuller (jaf1879@rit.edu)
+- Nick Yang (ny9981@rit.edu)
 
 
 ## Prerequisites
