@@ -1,6 +1,7 @@
-# U-Fund: Humanatarian aid for Africa
+# U-Fund: African Development (Humanitarian Aid)
+# Modify this document to expand any and all sections that are applicable for a better understanding from your users/testers/collaborators (remove this comment and other instructions areas for your FINAL release)
 
-An online U-Fund system built in Java **21** and ___ _replace with other platform requirements_ ___
+An online U-Fund system built in Java **21** and Angular
   
 ## Team
 
