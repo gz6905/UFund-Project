@@ -9,7 +9,6 @@ An online U-Fund system built in Java **21** and Angular
 - George Zhang (gz6905@rit.edu)
 - Nick Yang (ny9981@rit.edu)
 - Jackson Fuller (jaf1879@rit.edu)
-- Nick Yang (ny9981@rit.edu)
 
 
 ## Prerequisites
