@@ -1,0 +1,75 @@
+commit a53983dad145a377a6547e2e599627ec304072b6
+Merge: 4224ccb 6e9e178
+Author: georg <gz6905@rit.edu>
+Date:   Wed Feb 12 19:25:19 2025 -0500
+
+    Merge branch 'main' of https://github.com/RIT-SWEN-261-03/team-project-2245-swen-261-03-e-fivee
+
+commit 4224ccb35d404f78a4cf985a42e7c208536ab877
+Author: georg <gz6905@rit.edu>
+Date:   Wed Feb 12 19:23:54 2025 -0500
+
+    George's commit
+
+commit 6e9e178ee317b01808f50c3ca27b648b8e59f4a2
+Author: Nick Yang <ny9981@rit.edu>
+Date:   Wed Feb 12 19:18:40 2025 -0500
+
+    Removed duplicate name
+
+commit 78828d39c1d1da8f88bdc67070e528f57b7a768f
+Merge: 0f2e812 181d48c
+Author: Nick Yang <ny9981@rit.edu>
+Date:   Wed Feb 12 19:17:32 2025 -0500
+
+    Merge branch 'main' of https://github.com/RIT-SWEN-261-03/team-project-2245-swen-261-03-e-fivee
+
+commit 181d48c673506013263aa45ce92d893cd90c80a2
+Merge: e067349 6601962
+Author: Jackson Fuller <jaf1879@rit.edu>
+Date:   Wed Feb 12 19:16:11 2025 -0500
+
+    fixed !!! :3
+
+commit 0f2e8129779d7be76bc28f1dd69ca4436574640c
+Author: Nick Yang <ny9981@rit.edu>
+Date:   Wed Feb 12 19:16:02 2025 -0500
+
+    Nick changed name
+
+commit 3268593ff833be84ecdda733139d9eb067ef3e1e
+Merge: 158cf05 6601962
+Author: georg <gz6905@rit.edu>
+Date:   Wed Feb 12 19:14:07 2025 -0500
+
+    Merge branch 'main' of https://github.com/RIT-SWEN-261-03/team-project-2245-swen-261-03-e-fivee
+
+commit e0673497b45e3763f3cfb6a8c01338ca2585b81c
+Author: Jackson Fuller <jaf1879@rit.edu>
+Date:   Wed Feb 12 19:14:00 2025 -0500
+
+    my name is on the bottom !!!
+
+commit 158cf057e7180e17d1fa0817e18a0457cee5dd76
+Author: georg <gz6905@rit.edu>
+Date:   Wed Feb 12 19:13:41 2025 -0500
+
+    George commit
+
+commit 66019626b4bd12d285e11196c6bb0a5438491241
+Author: LoganCosta <lec8284@g.rit.edu>
+Date:   Wed Feb 12 19:12:05 2025 -0500
+
+    Initial Commit
+
+commit fd5580aef94f7c3d90dfca5dcf0a781e1121418a
+Author: Nick <107780090+ny9981@users.noreply.github.com>
+Date:   Wed Feb 12 19:03:46 2025 -0500
+
+    Update README.md
+
+commit 14858ac60d04854bd70ca3632879a9d2459019eb
+Author: github-classroom[bot] <66690702+github-classroom[bot]@users.noreply.github.com>
+Date:   Tue Feb 11 02:14:24 2025 +0000
+
+    Initial commit
