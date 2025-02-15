@@ -26,4 +26,20 @@ public interface NeedDAO {
      * @throws IOException
      */
     Need getNeed(int id) throws IOException;
+
+    /**
+     * 
+     * @param need the need to be created. Id is ignored and a unique id is assigned
+     * @return the created need if no errors occur, else null
+     * @throws IOException
+     */
+    Need createNeed(Need need) throws IOException;
+
+    /**
+     * Deletes a need with the given id, 
+     * @param id
+     * @return
+     * @throws IOException
+     */
+    boolean deleteNeed(int id) throws IOException;
 }
