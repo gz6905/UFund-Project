@@ -44,4 +44,13 @@ public interface NeedDAO {
      * @throws IOException
      */
     boolean deleteNeed(int id) throws IOException;
+    
+    /**
+     * Updates and saves a Need object.
+     * 
+     * @param need the Need object to be updated.
+     * @return updated Need if successful, null if target not found
+     * @throws IOException if underlying storage cannot be accessed
+     */
+    Need updateNeed(Need need) throws IOException;
 }
