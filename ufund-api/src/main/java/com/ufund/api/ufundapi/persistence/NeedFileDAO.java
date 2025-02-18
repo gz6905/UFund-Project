@@ -16,6 +16,7 @@ public class NeedFileDAO implements NeedDAO {
     private ObjectMapper mapper; //converts JSON strings into objects and vice versa
     private static int nextId; //the next unique Id to assign to a need
     private String filename; //file that stores the JSON objects
+    
     /**
      * Creates a new Cupboard to keep track of available needs
      * @param filename filename to read/write
@@ -27,6 +28,7 @@ public class NeedFileDAO implements NeedDAO {
         this.mapper = mapper;
         //load();
     }
+    
     private synchronized static int nextId(){
         int id = nextId;
         ++nextId;
