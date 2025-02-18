@@ -34,4 +34,20 @@ public class NeedFileDAO implements NeedDAO {
         ++nextId;
         return id;
     }
+
+
+
+    
+    /**
+    ** {@inheritDoc}
+     */
+    @Override
+    public Need getNeed(int id) {
+        synchronized(needs) {
+            if (needs.containsKey(id))
+                return needs.get(id);
+            else
+                return null;
+        }
+    }
 }
