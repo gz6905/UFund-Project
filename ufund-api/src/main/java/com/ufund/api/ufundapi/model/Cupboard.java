@@ -1,4 +1,4 @@
-package swen.e.model;
+package com.ufund.api.ufundapi.model;
 
 import java.util.ArrayList;
 import java.util.List;
