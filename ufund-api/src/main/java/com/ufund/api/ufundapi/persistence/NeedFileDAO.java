@@ -1,7 +1,10 @@
 package com.ufund.api.ufundapi.persistence;
 
+import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.logging.Logger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -26,7 +29,33 @@ public class NeedFileDAO implements NeedDAO {
     public NeedFileDAO(@Value("${cupboard.file}") String filename, ObjectMapper mapper) throws IOException{
         this.filename = filename;
         this.mapper = mapper;
-        //load();
+        load();
+    }
+
+    private boolean save() throws IOException{
+        Need[] needArray = needs.values().toArray(new Need[needs.size()]); //getting the values into an array
+
+        //serializing the array of needs into JSON
+        mapper.writeValue(new File(filename), needArray);
+        return true;
+    }
+
+    private boolean load() throws IOException{
+        needs = new TreeMap<>();
+        nextId = 0;
+
+        //Deserializes the JSON objects and puts them into an array
+        Need[] needArray = mapper.readValue(new File(filename), Need[].class);
+
+        //Add each need to the map
+        for(Need need : needArray){
+            needs.put(need.getId(), need);
+            if(need.getId() > nextId){
+                nextId = need.getId();
+            }
+        }
+        nextId++; //make the id one greater
+        return true;
     }
     
     private synchronized static int nextId(){
@@ -34,9 +63,6 @@ public class NeedFileDAO implements NeedDAO {
         ++nextId;
         return id;
     }
-
-
-
     
     /**
     ** {@inheritDoc}
