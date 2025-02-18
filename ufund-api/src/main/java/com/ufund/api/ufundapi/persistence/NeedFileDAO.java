@@ -146,4 +146,41 @@ public class NeedFileDAO implements NeedDAO {
             return need;
         }
     }
+
+    @Override
+    public Need[] getNeeds() throws IOException {
+        synchronized(needs){
+            return getNeedsArray();
+        }
+    }
+
+    @Override
+    public Need[] findNeeds(String contains) throws IOException {
+        synchronized(needs){
+            return getNeedsArray(contains);
+        }
+    }
+
+    @Override
+    public Need createNeed(Need need) throws IOException {
+        synchronized(needs){
+            Need newNeed = new Need(need.getName(), need.getCost(), nextId(), need.getQuantity());
+            needs.put(newNeed.getId(), newNeed);
+            save();
+            return newNeed;
+        }
+    }
+
+    @Override
+    public boolean deleteNeed(int id) throws IOException {
+        synchronized(needs){
+            if (needs.containsKey(id)) {
+                needs.remove(id);
+                return save();
+            }
+            else
+                return false;
+        }
+        
+    }
 }

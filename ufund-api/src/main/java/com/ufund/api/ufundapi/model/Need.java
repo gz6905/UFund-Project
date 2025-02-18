@@ -39,11 +39,15 @@ public class Need {
      */
     public void setCost(float newCost) {this.cost = newCost;}
 
+    public float getCost(){return cost;}
+
     /**
      * Set the quantity of a need
      * @param quantity - amount of need
      */
     public void setQuantity(int quanity) {this.quantity = quantity;}
+
+    public int getQuantity() {return quantity;}
 
 
     /**
