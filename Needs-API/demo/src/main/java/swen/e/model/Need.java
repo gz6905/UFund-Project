@@ -1,14 +1,18 @@
 package swen.e.model;
 
-import java.util.logging.Logger;
+//import java.util.logging.Logger;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+
 
 public class Need {
-    private static final Logger LOG = Logger.getLogger(Need.class.getName());
+    //private static final Logger LOG = Logger.getLogger(Need.class.getName());
     static final String STRING_FORMAT = "Need [name=%s, cost=%f, quanity=%d, id=%d]";
 
     @JsonProperty("name") String name;
     @JsonProperty("cost") float cost;
-    @JsonProperty("quantity") int quanity;
+    @JsonProperty("quantity") int quantity;
     @JsonProperty("id") int id;
 
 
@@ -47,6 +51,6 @@ public class Need {
      */
     @Override
     public String toString() {
-        return String.format(STRING_FORMAT,name, cost, quanity, id);
+        return String.format(STRING_FORMAT,name, cost, quantity, id);
     }
 }
