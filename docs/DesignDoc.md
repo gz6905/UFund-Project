@@ -11,14 +11,14 @@ geometry: margin=1in
 ## Team Information
 * Team name: TEAMNAME
 * Team members
-  * MEMBER1
-  * MEMBER2
-  * MEMBER3
-  * MEMBER4
+  * Jackson Fuller
+  * Logan Costa
+  * Nick Yang
+  * George Zhang
 
 ## Executive Summary
 
-This is a summary of the project.
+The UFUND project is a website that allows people to donate items to specific causes. The platform is set up with a catalog of needs that users can browse through and choose from. Each need represents something that is required, and users can donate the items directly through the website. The goal is to create a streamlined way for people to donate by providing an easy-to-navigate site with clear, organized lists of what is needed.
 
 ### Purpose
 >  _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most
