@@ -29,7 +29,7 @@ public class TestCreateNeed {
     @Test
     void testCreateNeed_Success() throws IOException {
 
-        // Arrange: Create a new Need object with some values.
+        // Create a new Need object with some values.
         Need newNeed = new Need("Blanket", 15.99f, 1, 10, "Clothing");
 
         // Mock the createNeed method to return a new Need object with an updated ID.
@@ -39,10 +39,10 @@ public class TestCreateNeed {
             return new Need(passedNeed.getName(), passedNeed.getCost(), 2, passedNeed.getQuantity(), passedNeed.getType());
         });
 
-        // Act: Call the method and create a new need.
+        // Call the method and create a new need.
         Need createdNeed = needFileDAO.createNeed(newNeed);
 
-        // Assert: Check that the createdNeed object is not null and all values match.
+        // Check that the createdNeed object is not null and all values match.
         assertNotNull(createdNeed);
         assertEquals("Blanket", createdNeed.getName()); // Ensure the name matches.
         assertEquals(15.99f, createdNeed.getCost()); // Ensure the cost matches.
@@ -53,16 +53,16 @@ public class TestCreateNeed {
     // Test case for failure when trying to create a duplicate Need.
     @Test
     void testCreateNeed_Fail_Duplicate() throws IOException {
-        // Arrange: Create an existing Need that we try to add again (duplicate).
+        // Create an existing Need that we try to add again (duplicate).
         Need existingNeed = new Need("Blanket", 15.99f, 1, 10, "Clothing");
 
         // Mock the createNeed method to return null when trying to create a duplicate.
         when(needFileDAO.createNeed(existingNeed)).thenReturn(null);
 
-        // Act: Try to create the existing Need.
+        // Try to create the existing Need.
         Need result = needFileDAO.createNeed(existingNeed);
 
-        // Assert: The result should be null since it's a duplicate.
+        // The result should be null since it's a duplicate.
         assertNull(result); // Expect null since duplicate creation is not allowed.
     }
 }
