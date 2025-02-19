@@ -51,12 +51,13 @@ public class Cupboard {
      * @param newQuantity The new quantity of the need
      * @return True if the need was successfully updated, otherwise false
      */
-    public boolean editNeed(int id, String newName, float newCost, int newQuantity) {
+    public boolean editNeed(int id, String newName, float newCost, int newQuantity, String type) {
         for (Need need : needs) {
             if (need.getId() == id) {
                 need.setName(newName);
                 need.setCost(newCost);
                 need.setQuantity(newQuantity);
+                need.setType(type);
                 return true;
             }
         }

@@ -66,7 +66,7 @@ public class CupboardController {
      * HTTP status of OK<br>
      * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
      */
-    @GetMapping("/needs")
+    @GetMapping("")
     public ResponseEntity<Need[]> getNeeds() {
         LOG.info("GET /needs");
 

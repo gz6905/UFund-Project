@@ -11,6 +11,7 @@ public class Need {
     @JsonProperty("name") String name;
     @JsonProperty("cost") float cost;
     @JsonProperty("quantity") int quantity;
+    @JsonProperty("type") String type;
     @JsonProperty("id") int id;
 
 
@@ -20,11 +21,13 @@ public class Need {
      * @param cost cost of the need
      * @param id id of the need
      */
-    public Need (@JsonProperty("name") String name, @JsonProperty("cost") float cost, @JsonProperty("id") int id, @JsonProperty("quantity") int quantity){
+    public Need (@JsonProperty("name") String name, @JsonProperty("cost") float cost, @JsonProperty("id") int id, @JsonProperty("quantity") int quantity, 
+    @JsonProperty("type") String type){
         this.name = name;
         this.cost = cost;
         this.id = id;
         this.quantity = quantity;
+        this.type = type;
     }
 
     /**
@@ -45,9 +48,18 @@ public class Need {
      * Set the quantity of a need
      * @param quantity - amount of need
      */
-    public void setQuantity(int quanity) {this.quantity = quantity;}
+    public void setQuantity(int quantity) {this.quantity = quantity;}
 
     public int getQuantity() {return quantity;}
+
+    /**
+     * Set the type of a need
+     * @param type - type of need
+     */
+
+    public void setType(String type) {this.type = type;}
+
+    public String getType(){return type;}
 
 
     /**

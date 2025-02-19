@@ -1,1 +1,1 @@
-[{"name":"water", "cost":3.5,"id":11,"quantity":5}]
+[{"name":"water","cost":3.5,"id":11,"quantity":5,"type":"consumption"},{"name":"Hotdog","cost":4.99,"id":12,"quantity":15,"type":"Consumption"},{"name":"water","cost":7.0,"id":13,"quantity":12,"type":"Essentials"}]
