@@ -12,12 +12,15 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.persistence.NeedDAO;
 
-
+@RestController
+@RequestMapping("/needs") 
 public class CupboardController {
     private static final Logger LOG = Logger.getLogger(CupboardController.class.getName());
     private NeedDAO needDao;
@@ -63,15 +66,15 @@ public class CupboardController {
      * HTTP status of OK<br>
      * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
      */
-    @GetMapping("")
+    @GetMapping("/needs")
     public ResponseEntity<Need[]> getNeeds() {
         LOG.info("GET /needs");
 
         try {
             Need[] needs = needDao.getNeeds();
-            return new ResponseEntity<Need[]>(needs, HttpStatus.OK);
-        } catch (Exception e) {
-            LOG.log(Level.SEVERE,e.getLocalizedMessage());
+            return new ResponseEntity<>(needs, HttpStatus.OK);
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE,"Error fetching needs", e);
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
         
@@ -94,6 +97,7 @@ public class CupboardController {
 
         try {
             Need[] needs = needDao.findNeeds(name);
+
             if (needs != null)
                 return new ResponseEntity<>(needs, HttpStatus.OK);
             else
@@ -101,7 +105,7 @@ public class CupboardController {
         }
         
         catch (IOException e) {
-            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            LOG.log(Level.SEVERE, "Error searching needs" , e);
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
@@ -120,13 +124,16 @@ public class CupboardController {
         LOG.info("POST /needs " + need.getName());
 
         try {
-            Need oldNeed = needDao.getNeed(need.getId()); //searching to see if the hero already exists
+            Need oldNeed = needDao.getNeed(need.getId()); //searching to see if the need already exists
             if(oldNeed != null){ //if it exists, exit
                 return new ResponseEntity<>(HttpStatus.CONFLICT);
             }
+
             Need newNeed = needDao.createNeed(need);
-            return new ResponseEntity<Need>(newNeed, HttpStatus.CREATED);
-        } catch (Exception e) {
+
+            return new ResponseEntity<>(newNeed, HttpStatus.CREATED);
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, "Error creating need",e);
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
@@ -143,6 +150,7 @@ public class CupboardController {
     @PutMapping("")
     public ResponseEntity<Need> updateNeed(@RequestBody Need need) {
         LOG.info("PUT /needs " + need);
+
         try {
             Need exists = needDao.getNeed(need.getId()); 
             if (exists == null) {
@@ -153,7 +161,7 @@ public class CupboardController {
             return new ResponseEntity<>(updatedNeed, HttpStatus.OK);
 
         } catch (IOException e) {
-            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            LOG.log(Level.SEVERE, "Error updating hero", e);
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
@@ -176,9 +184,13 @@ public class CupboardController {
             if(need == null){
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
+
             needDao.deleteNeed(id);
+
             return new ResponseEntity<>(HttpStatus.OK);
-        } catch (Exception e) {
+
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, "Error deleting need",e);
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
