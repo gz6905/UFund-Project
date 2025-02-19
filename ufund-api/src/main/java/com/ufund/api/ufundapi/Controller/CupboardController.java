@@ -1,4 +1,4 @@
-package com.ufund.api.ufundapi.Controller;
+package com.ufund.api.ufundapi.controller;
 
 import java.io.IOException;
 import java.util.logging.Level;
@@ -98,7 +98,7 @@ public class CupboardController {
         try {
             Need[] needs = needDao.findNeeds(name);
 
-            if (needs != null)
+            if (needs.length != 0)
                 return new ResponseEntity<>(needs, HttpStatus.OK);
             else
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
