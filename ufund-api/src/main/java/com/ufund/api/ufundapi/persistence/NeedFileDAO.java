@@ -32,6 +32,9 @@ public class NeedFileDAO implements NeedDAO {
     public NeedFileDAO(@Value("${cupboard.file}") String filename, ObjectMapper mapper) throws IOException{
         this.filename = filename;
         this.mapper = mapper;
+
+        this.mapper.enable(com.fasterxml.jackson.databind.SerializationFeature.INDENT_OUTPUT);
+        
         load();
     }
 
