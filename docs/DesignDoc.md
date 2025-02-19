@@ -109,7 +109,7 @@ This section describes the web interface flow; this is how the user views and in
  >* _Include other details such as attributes and method signatures that you think are needed to support the level of detail in your discussion._
 
 ### ViewModel Tier
-> _**[Sprint 1]** List the classes supporting this tier and provide a description of there purpose._
+For Sprint 1, the ViewModel tier is supported by the CupboardController.java class. The CupboardController serves as the entry point for the client to interact with the application's data. Its primary purpose is to expose RESTful APIs that allow the front-end to retrieve, manipulate, and update data related to cupboards. The controller handles incoming HTTP requests, performs any necessary logic or transformations on the data, and then sends the appropriate responses back to the client
 
 > _**[Sprint 4]** Provide a summary of this tier of your architecture. This
 > section will follow the same instructions that are given for the View
@@ -121,7 +121,8 @@ This section describes the web interface flow; this is how the user views and in
 ![Replace with your ViewModel Tier class diagram 1, etc.](model-placeholder.png)
 
 ### Model Tier
-> _**[Sprint 1]** List the classes supporting this tier and provide a description of there purpose._
+The Model layer includes Need.java and Cupboard.java, which define the core data structures representing needs and cupboards.
+Need.java represents an individual need, containing attributes such as an ID, name, type, quantity, and cost. This class serves as the foundation for tracking and managing specific needs within the system. Cupboard.java models a collection of needs, representing a storage unit or an inventory system that organizes multiple Need objects. It includes methods for adding, removing, or retrieving needs, ensuring efficient management of stored items. 
 
 > _**[Sprint 2, 3 & 4]** Provide a summary of this tier of your architecture. This
 > section will follow the same instructions that are given for the View
@@ -134,7 +135,13 @@ This section describes the web interface flow; this is how the user views and in
 
 ## OO Design Principles
 
-> _**[Sprint 1]** Name and describe the initial OO Principles that your team has considered in support of your design (and implementation) for this first Sprint._
+The Single Responsibility Principle ensures that each class has a distinct and focused purpose. In our design, Need and Cupboard define the core data structures, NeedDAO and NeedFileDAO handle persistence, and CupboardController manages application logic. This separation allows for easier maintenance and modification, as changes to one aspect of the system do not affect unrelated functionality.
+
+The design follows Low Coupling by minimizing direct dependencies between classes. The use of NeedDAO as an interface ensures that changes to the underlying data storage mechanism have minimal impact on the rest of the system. This improves modularity and allows components to be developed and tested independently.
+
+Our implementation adheres to Dependency Inversion by having higher-level modules depend on abstractions rather than concrete implementations. NeedDAO defines the contract for data persistence, allowing NeedFileDAO to be injected as a dependency. This makes the system more flexible and enables easy substitution of different persistence mechanisms in the future.
+
+
 
 > _**[Sprint 2, 3 & 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
 
