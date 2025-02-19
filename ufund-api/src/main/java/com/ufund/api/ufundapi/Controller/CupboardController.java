@@ -124,12 +124,10 @@ public class CupboardController {
         LOG.info("POST /needs " + need.getName());
 
         try {
-            Need oldNeed = needDao.getNeed(need.getId()); //searching to see if the need already exists
-            if(oldNeed != null){ //if it exists, exit
+            Need newNeed = needDao.createNeed(need); //searching to see if the need already exists
+            if(newNeed == null){ //if it exists, exit
                 return new ResponseEntity<>(HttpStatus.CONFLICT);
             }
-
-            Need newNeed = needDao.createNeed(need);
 
             return new ResponseEntity<>(newNeed, HttpStatus.CREATED);
         } catch (IOException e) {

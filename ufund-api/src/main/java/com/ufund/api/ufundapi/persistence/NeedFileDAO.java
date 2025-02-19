@@ -166,7 +166,15 @@ public class NeedFileDAO implements NeedDAO {
     @Override
     public Need createNeed(Need need) throws IOException {
         synchronized(needs){
-            Need newNeed = new Need(need.getName(), need.getCost(), nextId(), need.getQuantity(), need.getType());
+            String newName = need.getName();
+            Need[] needArrayList = getNeedsArray();
+            for(Need existingNeed: needArrayList){
+                if(existingNeed.getName().equalsIgnoreCase(need.getName())){
+                    return null;
+                }
+            }
+
+            Need newNeed = new Need(newName, need.getCost(), nextId(), need.getQuantity(), need.getType());
             needs.put(newNeed.getId(), newNeed);
             save();
             return newNeed;
