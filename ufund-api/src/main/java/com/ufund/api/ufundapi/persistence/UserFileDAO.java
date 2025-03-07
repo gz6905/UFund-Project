@@ -6,16 +6,22 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.logging.Logger;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ufund.api.ufundapi.model.User;
 
+@Component
 public class UserFileDAO implements UserDAO {
+    private static final Logger LOG = Logger.getLogger(NeedFileDAO.class.getName());
     private Map<String, User> users;
     private ObjectMapper objectMapper;
     private String filename;
 
-    public UserFileDAO(String filename, ObjectMapper objectMapper) throws IOException {
+    public UserFileDAO(@Value("${users.file}") String filename, ObjectMapper objectMapper) throws IOException {
         this.filename = filename;
         this.objectMapper = objectMapper;
         load();
