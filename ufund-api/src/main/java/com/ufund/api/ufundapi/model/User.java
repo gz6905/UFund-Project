@@ -2,20 +2,25 @@ package com.ufund.api.ufundapi.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-
 public class User {
-    static final String STRING_FORMAT = "User [userName=%s ]";
-    @JsonProperty("username") String username;
+    static final String STRING_FORMAT = "User [userName=%s, password=%s]";
+    
+    @JsonProperty("username") 
+    private String username;
+    
+    @JsonProperty("password")
+    private String password;
 
     /**
      * Creates a user object.
      * 
-     * @return the user object
+     * @param username the username
+     * @param password the password
      */
-    public User(@JsonProperty("username") String username){
+    public User(@JsonProperty("username") String username, @JsonProperty("password") String password) {
         this.username = username;  
+        this.password = password;
     }
-
 
     /**
      * Returns the username.
@@ -26,7 +31,6 @@ public class User {
         return username;
     }
 
-
     /**
      * Sets the username.
      * 
@@ -36,6 +40,23 @@ public class User {
         this.username = username;
     }
 
+    /**
+     * Returns the password.
+     * 
+     * @return password
+     */
+    public String getPassword() {
+        return password;
+    }
+
+    /**
+     * Sets the password.
+     * 
+     * @param password the password to set to
+     */
+    public void setPassword(String password) {
+        this.password = password;
+    }
 
     /**
      * Returns a string representation of the object
@@ -43,7 +64,7 @@ public class User {
      * @return the string
      */
     @Override
-    public String toString(){
-        return String.format(STRING_FORMAT, username);
+    public String toString() {
+        return String.format(STRING_FORMAT, username, password);
     }
 }
