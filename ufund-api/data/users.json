@@ -1,7 +1,9 @@
 [ {
-  "username" : "admin",
-  "password" : "admin123"
+  "username" : "admin1",
+  "password" : "adminpassword",
+  "role" : "ADMIN"
 }, {
-  "username" : "testuser",
-  "password" : "testpassword"
+  "username" : "user1",
+  "password" : "userpass",
+  "role" : "USER"
 } ]

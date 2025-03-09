@@ -3,24 +3,25 @@ package com.ufund.api.ufundapi.model;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class User {
-    static final String STRING_FORMAT = "User [userName=%s, password=%s]";
+    static final String STRING_FORMAT = "User [username=%s, role=%s]";
     
     @JsonProperty("username") 
     private String username;
     
-    @JsonProperty("password")
+    @JsonProperty("password") 
     private String password;
 
-    /**
-     * Creates a user object.
-     * 
-     * @param username the username
-     * @param password the password
-     */
-    public User(@JsonProperty("username") String username, @JsonProperty("password") String password) {
-        this.username = username;  
+    @JsonProperty("role") 
+    private String role;  // "ADMIN" or "USER"
+
+    public User(@JsonProperty("username") String username,
+                @JsonProperty("password") String password,
+                @JsonProperty("role") String role) {
+        this.username = username;
         this.password = password;
+        this.role = role;
     }
+
 
     /**
      * Returns the username.
@@ -59,12 +60,30 @@ public class User {
     }
 
     /**
+     * Returns the role.
+     * 
+     * @return the role 
+     */
+    public String getRole() { 
+        return role; 
+    }
+    
+    /**
+     * Sets the role.
+     * 
+     * @param role the role to set to
+     */
+    public void setRole(String role) { 
+        this.role = role; 
+    }
+
+    /**
      * Returns a string representation of the object
      * 
      * @return the string
      */
     @Override
     public String toString() {
-        return String.format(STRING_FORMAT, username, password);
+        return String.format(STRING_FORMAT, username, role);
     }
 }

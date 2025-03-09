@@ -45,8 +45,13 @@ public class UserFileDAO implements UserDAO {
     @Override
     public User createUser(User user) throws IOException {
         if (users.containsKey(user.getUsername())) {
-            return null; // User already exists
+            return null;
         }
+
+        if (!user.getRole().equalsIgnoreCase("ADMIN") && !user.getRole().equalsIgnoreCase("USER")) {
+            return null;
+        }
+
         users.put(user.getUsername(), user);
         save();
         return user;

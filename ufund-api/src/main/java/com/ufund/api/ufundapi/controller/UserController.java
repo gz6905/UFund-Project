@@ -29,6 +29,7 @@ public class UserController {
         this.userDao = userDao;
     }
 
+
     @GetMapping("/{username}")
     public ResponseEntity<User> getUser(@PathVariable String username) {
         LOG.info("GET /users/" + username);
@@ -44,6 +45,7 @@ public class UserController {
         }
     }
 
+
     @GetMapping("")
     public ResponseEntity<User[]> getUsers() {
         LOG.info("GET /users");
@@ -55,6 +57,7 @@ public class UserController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
 
     @GetMapping("/")
     public ResponseEntity<User[]> searchUsers(@RequestParam String name) {
@@ -71,10 +74,15 @@ public class UserController {
         }
     }
 
+
     @PostMapping("")
     public ResponseEntity<User> createUser(@RequestBody User user) {
         LOG.info("POST /users " + user.getUsername());
         try {
+            if (!user.getRole().equalsIgnoreCase("ADMIN") && !user.getRole().equalsIgnoreCase("USER")) {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
+    
             User newUser = userDao.createUser(user);
             if (newUser == null) {
                 return new ResponseEntity<>(HttpStatus.CONFLICT);
@@ -116,4 +124,20 @@ public class UserController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
-}
+
+
+    @PostMapping("/login")
+    public ResponseEntity<User> loginUser(@RequestBody User loginUser) {
+        LOG.info("POST /users/login " + loginUser.getUsername());
+        try {
+            User[] users = userDao.searchUsers(loginUser.getUsername());
+            if (users.length == 1 && users[0].getPassword().equals(loginUser.getPassword())) {
+                return new ResponseEntity<>(users[0], HttpStatus.OK);
+            }
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, "Error during login", e);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+    }
