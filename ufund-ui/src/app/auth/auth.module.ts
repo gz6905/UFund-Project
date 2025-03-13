@@ -6,6 +6,6 @@ import { AuthComponent } from './auth.component';
 @NgModule({
 	declarations: [AuthComponent],
 	imports: [CommonModule, FormsModule],
-	exports: [AuthComponent],
+	exports: [AuthComponent]
 })
 export class AuthModule {}

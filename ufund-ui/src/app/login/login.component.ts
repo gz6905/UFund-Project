@@ -1,19 +1,33 @@
 import { Component } from '@angular/core';
-import { AuthService } from '../services/auth.service';
+import { Router } from '@angular/router';
+import { AuthService } from '../auth/auth.service';
 
 @Component({
-    standalone: false,
+	standalone: false,
 	selector: 'app-login',
 	templateUrl: './login.component.html',
 	styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
-	username = '';
-	password = '';
+	username: string = '';
+	password: string = '';
 
-	constructor(private authService: AuthService) {}
+	constructor(private authService: AuthService, private router: Router) {}
 
 	login() {
-		this.authService.login(this.username, this.password);
+		this.authService.login(this.username, this.password).subscribe({
+			next: (user) => {
+				if (user) {
+					if (user.role === 'ADMIN') {
+						this.router.navigate(['/admin']);
+					} else if (user.role === 'USER') {
+						this.router.navigate(['/user']);
+					}
+				}
+			},
+			error: () => {
+				alert('Invalid credentials');
+			}
+		});
 	}
 }

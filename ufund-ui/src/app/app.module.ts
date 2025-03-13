@@ -6,11 +6,13 @@ import { AppComponent } from './app.component';
 import { CupboardComponent } from './cupboard/cupboard.component';
 import { AuthModule } from './auth/auth.module';
 import { FormsModule } from '@angular/forms';
+import { LoginComponent } from './login/login.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     CupboardComponent,
+    LoginComponent
   ],
   imports: [
     BrowserModule,
