@@ -11,9 +11,8 @@ export class AuthService {
 	constructor(private http: HttpClient) {}
 
 	login(username: string, password: string): Observable<any> {
-		const loginPayload = { username, password };
-		return this.http.post<any>(this.apiUrl, loginPayload);
-	}
+		return this.http.post<any>(`${this.apiUrl}/login`, { username, password });
+	  }
 
 	logout() {
 		// You can implement logout logic here if needed

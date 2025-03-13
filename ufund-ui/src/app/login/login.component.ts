@@ -14,20 +14,23 @@ export class LoginComponent {
 
 	constructor(private authService: AuthService, private router: Router) {}
 
-	login() {
-		this.authService.login(this.username, this.password).subscribe({
-			next: (user) => {
-				if (user) {
-					if (user.role === 'ADMIN') {
-						this.router.navigate(['/admin']);
-					} else if (user.role === 'USER') {
-						this.router.navigate(['/user']);
-					}
-				}
-			},
-			error: () => {
-				alert('Invalid credentials');
-			}
-		});
-	}
+  login() {
+    this.authService.login(this.username, this.password).subscribe({
+      next: (user) => {
+        console.log('Login successful', user);
+        if (user) {
+          if (user.role === 'ADMIN') {
+            this.router.navigate(['/admin']);
+          } else if (user.role === 'USER') {
+            this.router.navigate(['/user']);
+          }
+        }
+      },
+      error: (err) => {
+        console.log('Error: ', err);
+        alert('Invalid credentials');
+      }
+    });
+  }
+  
 }
