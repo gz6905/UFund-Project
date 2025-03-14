@@ -11,7 +11,6 @@ export class AuthService {
 	constructor(private http: HttpClient) {}
 
 	login(username: string, password: string): Observable<any> {
-		console.log("Attempting login with:", username, password);
 		return this.http.post<any>(this.apiUrl, {username, password});
 	}
 

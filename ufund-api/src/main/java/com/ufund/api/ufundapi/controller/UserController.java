@@ -131,8 +131,11 @@ public class UserController {
         LOG.info("POST /users/login " + loginUser.getUsername());
         try {
             User[] users = userDao.searchUsers(loginUser.getUsername());
-            if (users.length == 1 && users[0].getPassword().equals(loginUser.getPassword())) {
-                return new ResponseEntity<>(users[0], HttpStatus.OK);
+            if (users.length == 1) {
+                User foundUser = users[0];
+                if (foundUser.getPassword().equals(loginUser.getPassword())) {
+                    return new ResponseEntity<>(foundUser, HttpStatus.OK);
+                }
             }
             return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         } catch (IOException e) {
@@ -140,4 +143,4 @@ public class UserController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
-    }
+}

@@ -18,7 +18,6 @@ export class AuthComponent {
 		this.authService.login(this.username, this.password).subscribe({
 			next: (user) => {
 				if (user) {
-					// Redirect based on role
 					if (user.role === 'ADMIN') {
 						this.router.navigate(['/admin']);
 					} else if (user.role === 'USER') {
