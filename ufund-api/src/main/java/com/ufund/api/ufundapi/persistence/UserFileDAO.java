@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.model.User;
 
 @Component
@@ -91,5 +92,30 @@ public class UserFileDAO implements UserDAO {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public void addToBasket(User user, Need need) throws IOException{
+        synchronized(users){
+            user.addNeed(need);
+            save();
+        }
+    }
+
+    @Override
+    public Need removeFromBasket(User user, Need need) throws IOException{
+        synchronized(users){
+            user.removeNeed(need);
+            save();
+            return need;
+        }
+    }
+
+    @Override
+    public void checkoutBasket(User user) throws IOException{
+        synchronized(users){
+            user.checkout();
+            save();
+        }
     }
 }

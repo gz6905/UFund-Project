@@ -16,7 +16,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.model.User;
+import com.ufund.api.ufundapi.persistence.NeedDAO;
 import com.ufund.api.ufundapi.persistence.UserDAO;
 
 @RestController
@@ -24,9 +26,11 @@ import com.ufund.api.ufundapi.persistence.UserDAO;
 public class UserController {
     private static final Logger LOG = Logger.getLogger(UserController.class.getName());
     private final UserDAO userDao;
+    private final NeedDAO needDao;
 
-    public UserController(UserDAO userDao) {
+    public UserController(UserDAO userDao, NeedDAO needDao) {
         this.userDao = userDao;
+        this.needDao = needDao;
     }
 
 
@@ -74,6 +78,24 @@ public class UserController {
         }
     }
 
+    @GetMapping("/{name}/")
+    public ResponseEntity<Need[]> getBasket(@PathVariable String name, @RequestParam boolean basket){
+        LOG.info("GET /user/?basket=" + basket);
+        try {
+            if(basket = true){
+                User user = userDao.searchUsers(name)[0]; //just getting the 0th element because that's what you do in get user
+                Need[] needs = user.getBasket();
+                return new ResponseEntity<Need[]>(needs, HttpStatus.OK);
+            }
+            else{
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+        } catch (Exception e) {
+            LOG.log(Level.SEVERE,e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
 
     @PostMapping("")
     public ResponseEntity<User> createUser(@RequestBody User user) {
@@ -90,6 +112,20 @@ public class UserController {
             return new ResponseEntity<>(newUser, HttpStatus.CREATED);
         } catch (IOException e) {
             LOG.log(Level.SEVERE, "Error creating user", e);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @PutMapping("/{name}/{id}")
+    public ResponseEntity<Need> addToBasket(@PathVariable String name, @PathVariable int id){
+        LOG.info("POST /user/" + name + "/id/" + id);
+        try {
+            User user = userDao.searchUsers(name)[0]; //just getting the 0th element because that's what you do in get user
+            Need need = needDao.getNeed(id);
+            user.addNeed(need);
+            return new ResponseEntity<Need>(need, HttpStatus.OK);
+        } catch (Exception e) {
+            LOG.log(Level.SEVERE,e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
@@ -121,6 +157,36 @@ public class UserController {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         } catch (IOException e) {
             LOG.log(Level.SEVERE, "Error deleting user", e);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @DeleteMapping("/{name}/{id}")
+    public ResponseEntity<Need> removeFromBasket(@PathVariable String name, @PathVariable int id){
+        LOG.info("DELETE /user/" + name + "/id/" + id);
+        try {
+            User user = userDao.searchUsers(name)[0]; //just getting the 0th element because that's what you do in get user
+            Need need = needDao.getNeed(id);
+            Need returnNeed = user.removeNeed(need);
+            if(returnNeed != null){
+                return new ResponseEntity<Need>(returnNeed, HttpStatus.OK);
+            }
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        } catch (Exception e) {
+            LOG.log(Level.SEVERE,e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @DeleteMapping("/{name}/checkout")
+    public ResponseEntity<User> checkoutBasket(@PathVariable String name){
+        LOG.info("DELETE /user/" + name + "/checkout");
+        try {
+            User user = userDao.searchUsers(name)[0]; //just getting the 0th element because that's what you do in get user
+            user.checkout();
+            return new ResponseEntity<User>(user, HttpStatus.OK);
+        } catch (Exception e) {
+            LOG.log(Level.SEVERE,e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }

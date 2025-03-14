@@ -1,5 +1,8 @@
 package com.ufund.api.ufundapi.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class User {
@@ -14,12 +17,16 @@ public class User {
     @JsonProperty("role") 
     private String role;  // "ADMIN" or "USER"
 
+    @JsonProperty("basket")
+    private List<Need> basket;
+
     public User(@JsonProperty("username") String username,
                 @JsonProperty("password") String password,
                 @JsonProperty("role") String role) {
         this.username = username;
         this.password = password;
         this.role = role;
+        this.basket = new ArrayList<Need>();
     }
 
 
@@ -76,6 +83,64 @@ public class User {
     public void setRole(String role) { 
         this.role = role; 
     }
+
+    /**
+     * Adds a need to the user's funding basket
+     * @param need the need to add
+     */
+    public void addNeed(Need need){
+        this.basket.add(need);
+    }
+
+    /**
+     * Gets a need in a user's basket at the given index
+     * @param index
+     * @return Need at that index
+     */
+
+    public Need getNeed(int index){
+        return this.basket.get(index);
+    }
+
+    /**
+     * Removes a given need from the basket if it exists
+     * @param need The need to remove
+     * @return The removed need
+     */
+
+    public Need removeNeed(Need need){
+        int index = basket.indexOf(need);
+        if(index >= 0){
+            Need thisNeed = basket.get(index);
+            basket.remove(index);
+            return thisNeed;
+        }
+        return null;
+    }
+
+    /**
+     * clears the basket
+     */
+    public void checkout(){
+        basket.clear();
+    }
+
+    /**
+     * @return the size of the basket
+     */
+    public int getBasketSize(){
+        return basket.size();
+    }
+
+    /**
+     * Retrieves the basket of the user as an array
+     * @return The basket as an array of Needs
+     */
+    public Need[] getBasket() {
+        Need[] needs = new Need[basket.size()];
+        return basket.toArray(needs);
+    }
+
 
     /**
      * Returns a string representation of the object

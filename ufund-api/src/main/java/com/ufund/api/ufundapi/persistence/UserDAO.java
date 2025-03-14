@@ -2,6 +2,9 @@ package com.ufund.api.ufundapi.persistence;
 
 import java.io.IOException;
 
+import org.springframework.boot.autoconfigure.couchbase.CouchbaseProperties.Io;
+
+import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.model.User;
 
 public interface UserDAO {
@@ -52,4 +55,27 @@ public interface UserDAO {
      * @throws IOException if an error occurs during deletion
      */
     boolean deleteUser(String username) throws IOException;
+
+    /**
+     * Adds a need to the given user's basket
+     * @param user the user who's basket is being modified
+     * @param need the need to add to the basket
+     */
+    void addToBasket(User user, Need need) throws IOException;
+
+    /**
+     * Removes a need from the given user's basket
+     * @param user the user who's basket is being modified
+     * @param need the need to remove
+     * @return the removed need
+     * @throws IOException if an error occurs during save();
+     */
+    Need removeFromBasket(User user, Need need) throws IOException;
+
+    /**
+     * Clears a given user's basket
+     * @param user the user who's basket is being modified
+     * @throws IOException if an error occurs during saving
+     */
+    void checkoutBasket(User user) throws IOException;
 }
