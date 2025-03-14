@@ -1,1 +1,7 @@
-[]
+[ {
+  "name" : "adsf",
+  "cost" : 11.0,
+  "id" : 2,
+  "quantity" : 11,
+  "type" : "abb"
+} ]
