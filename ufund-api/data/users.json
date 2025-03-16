@@ -1,9 +1,19 @@
 [ {
   "username" : "admin1",
   "password" : "adminpassword",
-  "role" : "ADMIN"
+  "role" : "ADMIN",
+  "basketSize" : 0,
+  "basket" : [ ]
+}, {
+  "username" : "dummy",
+  "password" : "dummypass",
+  "role" : "USER",
+  "basketSize" : 0,
+  "basket" : [ ]
 }, {
   "username" : "user1",
   "password" : "userpass",
-  "role" : "USER"
+  "role" : "USER",
+  "basketSize" : 0,
+  "basket" : [ ]
 } ]

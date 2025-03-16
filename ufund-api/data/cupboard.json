@@ -4,4 +4,10 @@
   "id" : 2,
   "quantity" : 11,
   "type" : "abb"
+}, {
+  "name" : "testtest",
+  "cost" : 69.0,
+  "id" : 3,
+  "quantity" : 420,
+  "type" : "test type"
 } ]
