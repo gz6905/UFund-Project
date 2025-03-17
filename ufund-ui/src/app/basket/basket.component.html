@@ -1,7 +1,9 @@
+<!-- ADD LOCATION TO SELECT OR INPUT QUANTITY FOR ADD TO BASKET -->
+
 <ul>
     <h1>Available needs</h1>
     <li *ngFor="let need of needs">
-        {{need.name}}, {{need.quantity}}, ${{need.cost}}
+        {{need.name}}, {{need.quantity}}, ${{need.cost}}, {{need.type}}
         <button type="button" (click)="addToBasket(need.id)">Add to basket</button>
     </li>
 </ul>

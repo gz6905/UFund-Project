@@ -23,10 +23,6 @@ export class BasketComponent {
     this.getUser();
   }
 
-  createDummy(){
-    this.userService.createUser("dummy", "dummypass", "USER").subscribe();
-  }
-
   getUser(){
     var username = String(this.route.snapshot.paramMap.get("username"));
     this.userService.getUser(username).subscribe(user => this.user = user);
@@ -36,6 +32,7 @@ export class BasketComponent {
     this.needService.getNeeds().subscribe(needs => this.needs = needs);
   }
 
+  // SHOULD HAVE A QUANTITY SELECT/INPUT
   addToBasket(id: number){
     this.userService.addToBasket(String(this.user?.username), id).subscribe(need => this.user?.basket.push(need));
   }
@@ -44,6 +41,7 @@ export class BasketComponent {
     this.userService.removeFromBasket(String(this.user?.username), id).subscribe(need => this.user?.basket.splice(this.user?.basket.indexOf(need), 1));
   }
 
+  // SHOULD REMOVE QUANTITY FROM CUPBOARD (probably use update from cupboard.ts?)
   checkoutBasket(){
     this.userService.checkoutBasket(String(this.user?.username)).subscribe();
     this.user?.basket.splice(0, this.user.basket.length);
