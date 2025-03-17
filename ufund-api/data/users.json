@@ -1,5 +1,5 @@
 [ {
-  "username" : "admin1",
+  "username" : "admin",
   "password" : "adminpassword",
   "role" : "ADMIN",
   "basketSize" : 0,
