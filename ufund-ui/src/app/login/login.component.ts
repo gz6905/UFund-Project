@@ -22,7 +22,7 @@ export class LoginComponent {
           if (user.role === 'ADMIN') {
             this.router.navigate(['/admin']);
           } else if (user.role === 'USER') {
-            this.router.navigate(['/user']);
+            this.router.navigate([`/user/${user.username}`]);
           }
         }
       },

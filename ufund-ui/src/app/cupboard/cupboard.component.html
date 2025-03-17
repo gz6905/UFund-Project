@@ -1,1 +1,29 @@
-<p>cupboard works!</p>
+<h2>Cupboard</h2>
+<div class="Manager">
+    <ul>
+        <li *ngFor="let need of needs">
+            <!--{{need.name}}, {{need.quantity}}, ${{need.cost}}-->
+            <input value="{{need.name}}" type="text" #name/>
+            <input value="{{need.cost}}" type="number" #cost/>
+            <input value="{{need.quantity}}" type="number" #quantity/>
+            <input value="{{need.type}}" type="text" #type/>
+            <button type="button" (click)="delete(need)">Delete</button>
+            <button type="button" (click)="update(name.value, cost.valueAsNumber, quantity.valueAsNumber, type.value, need.id)">Update</button>
+        </li>
+    </ul>
+</div>
+<form>
+    <h1>New Need</h1>
+    <label for="needName">Name: </label>
+    <input id="needName" type="text" #needName/>
+    <label for="needCost">Cost: </label>
+    <input id="needCost" type="number" #needCost/>
+    <label for="needQuantity">Quantity: </label>
+    <input id="needQuantity" type="number" #needQuantity/>
+    <label for="needType">Type: </label>
+    <input id="needType" type="text" #needType/>
+
+    <button type="submit" (click)="add(needName.value, needCost.valueAsNumber, needQuantity.valueAsNumber, needType.value); 
+    needName.value=''; needCost.value=''; needQuantity.value='';needType.value=''">add need</button>
+</form>
+<button (click)="logout()">Log out</button>

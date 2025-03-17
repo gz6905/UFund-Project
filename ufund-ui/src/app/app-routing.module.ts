@@ -4,11 +4,13 @@ import { AuthComponent } from './auth/auth.component';
 import { AuthGuard } from './auth/auth.guard';
 import { LoginComponent } from './login/login.component';
 import { BasketComponent } from './basket/basket.component';
+import { CupboardComponent } from './cupboard/cupboard.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'dashboard', component: AuthComponent, canActivate: [AuthGuard] },
-  { path: 'user', component: BasketComponent },
+  { path: 'user/:username', component: BasketComponent },
+  { path: 'admin', component: CupboardComponent},
   { path: '', redirectTo: '/login', pathMatch: 'full' }
 ];
 

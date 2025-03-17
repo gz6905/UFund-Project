@@ -1,2 +1,16 @@
-<p>basket works!</p>
-<button (click)="createDummy()">Create Dummy</button>
+<ul>
+    <h1>Available needs</h1>
+    <li *ngFor="let need of needs">
+        {{need.name}}, {{need.quantity}}, ${{need.cost}}
+        <button type="button" (click)="addToBasket(need.id)">Add to basket</button>
+    </li>
+</ul>
+<ul>
+    <h1>{{user?.username}}'s basket</h1>
+    <li *ngFor="let need of user?.basket">
+        {{need.name}}, {{need.quantity}}, ${{need.cost}}
+        <button type="button" (click)="removeFromBasket(need.id)">Remove</button>
+    </li>
+    <button type="button" (click)="checkoutBasket()">Checkout</button>
+</ul>
+<button (click)="logout()">Log out</button>
