@@ -24,9 +24,9 @@ export class UserService {
     return this.http.get<User>(`${this.userUrl}/${username}`);
   }
 
-  addToBasket(name: string, id: number): Observable<Need>{
-    return this.http.put<Need>(`${this.userUrl}/${name}/${id}`, name, this.httpOptions);
-  }
+  addToBasket(username: string, needId: number, quantity: number) {
+    return this.http.put(`http://localhost:8080/users/${username}/${needId}`, quantity);
+  }  
 
   removeFromBasket(name: string, id: number): Observable<Need>{
     return this.http.delete<Need>(`${this.userUrl}/${name}/${id}`);

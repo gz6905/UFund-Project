@@ -1,18 +1,20 @@
-<!-- ADD LOCATION TO SELECT OR INPUT QUANTITY FOR ADD TO BASKET -->
-
 <ul>
     <h1>Available needs</h1>
     <li *ngFor="let need of needs">
-        {{need.name}}, {{need.quantity}}, ${{need.cost}}, {{need.type}}
-        <button type="button" (click)="addToBasket(need.id)">Add to basket</button>
+      {{ need.name }}, {{ need.quantity }} available, ${{ need.cost }}, {{ need.type }}
+      <input type="number" [(ngModel)]="selectedQuantities[need.id]" [min]="1" [max]="need.quantity" />
+      <button type="button" (click)="addToBasket(need.name, need.id, selectedQuantities[need.id])">Add to basket</button>
     </li>
 </ul>
+  
+
 <ul>
-    <h1>{{user?.username}}'s basket</h1>
-    <li *ngFor="let need of user?.basket">
-        {{need.name}}, {{need.quantity}}, ${{need.cost}}
-        <button type="button" (click)="removeFromBasket(need.id)">Remove</button>
-    </li>
-    <button type="button" (click)="checkoutBasket()">Checkout</button>
+	<h1>{{ user?.username }}'s basket</h1>
+	<li *ngFor="let need of user?.basket">
+		{{ need.name }}, {{ need.quantity }} in cart, ${{ need.cost }}
+		<button type="button" (click)="removeFromBasket(need.id)">Remove</button>
+	</li>
+	<button type="button" (click)="checkoutBasket()">Checkout</button>
 </ul>
+
 <button (click)="logout()">Log out</button>
