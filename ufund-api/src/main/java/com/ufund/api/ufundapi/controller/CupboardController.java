@@ -150,7 +150,7 @@ public class CupboardController {
         LOG.info("PUT /needs " + need);
 
         try {
-            Need exists = needDao.getNeed(need.getId()); 
+            Need exists = needDao.updateNeed(need);
             if (exists == null) {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }

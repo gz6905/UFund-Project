@@ -67,7 +67,7 @@ export class BasketComponent {
   }
 
   removeFromBasket(id: number){
-    this.userService.removeFromBasket(String(this.user?.username), id).subscribe(need => this.user?.basket.splice(this.user?.basket.indexOf(need), 1));
+    this.userService.removeFromBasket('dummy', 1).subscribe(response => console.log(response));
   }
 
 	checkoutBasket() {
