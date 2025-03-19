@@ -100,8 +100,10 @@ public class CupboardController {
 
             if (needs.length != 0)
                 return new ResponseEntity<>(needs, HttpStatus.OK);
-            else
-                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            else {
+                Need[] temp = new Need[0];
+                return new ResponseEntity<>(temp, HttpStatus.OK);
+            }
         }
         
         catch (IOException e) {
