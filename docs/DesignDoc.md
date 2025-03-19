@@ -144,8 +144,7 @@ For Sprint 1, the ViewModel tier is supported by the CupboardController.java cla
 ![Replace with your ViewModel Tier class diagram 1, etc.](model-placeholder.png)
 
 ### Model Tier
-The Model layer includes Need.java and Cupboard.java, which define the core data structures representing needs and cupboards.
-Need.java represents an individual need, containing attributes such as an ID, name, type, quantity, and cost. This class serves as the foundation for tracking and managing specific needs within the system. Cupboard.java models a collection of needs, representing a storage unit or an inventory system that organizes multiple Need objects. It includes methods for adding, removing, or retrieving needs, ensuring efficient management of stored items. 
+The Model layer includes Need.java, Cupboard.java, and User.java, which define the core data structures for the system. Need.java represents an individual need, containing attributes such as an ID, name, type, quantity, and cost. It serves as the foundation for tracking and managing specific needs within the system. Cupboard.java models a collection of needs, acting as a storage unit or inventory system that organizes multiple Need objects. It includes methods for adding, removing, and retrieving needs, ensuring efficient management of stored items. User.java represents a user in the system, with attributes like username, password, role (e.g., admin or helper), and a basket of needs. It provides functionality for managing user-specific data, such as adding or removing needs from their basket. Together, these classes form the backbone of the system’s data management, enabling clear organization and interaction between needs, cupboards, and users.
 
 > _**[Sprint 2, 3 & 4]** Provide a summary of this tier of your architecture. This
 > section will follow the same instructions that are given for the View
