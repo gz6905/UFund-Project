@@ -16,10 +16,10 @@
   "role" : "USER",
   "basketSize" : 1,
   "basket" : [ {
-    "name" : "Hotdogs",
-    "cost" : 5.0,
-    "id" : 9,
-    "quantity" : 10,
+    "name" : "Beans",
+    "cost" : 3.5,
+    "id" : 5,
+    "quantity" : 12,
     "type" : "Food"
   } ]
 } ]

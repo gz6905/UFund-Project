@@ -2,7 +2,7 @@
   "name" : "Food",
   "cost" : 5.0,
   "id" : 1,
-  "quantity" : 101,
+  "quantity" : 100,
   "type" : "Essentials"
 }, {
   "name" : "Water",
@@ -36,14 +36,14 @@
   "type" : "Health"
 }, {
   "name" : "School Supplies",
-  "cost" : 10.0,
+  "cost" : 20.0,
   "id" : 8,
   "quantity" : 100,
   "type" : "Education"
 }, {
-  "name" : "Hotdogs",
-  "cost" : 5.0,
-  "id" : 9,
-  "quantity" : 40,
+  "name" : "Burger",
+  "cost" : 12.0,
+  "id" : 10,
+  "quantity" : 67,
   "type" : "Food"
 } ]
