@@ -203,7 +203,7 @@ public ResponseEntity<Need> removeFromBasket(@PathVariable String name, @PathVar
         LOG.info("DELETE /user/" + name + "/checkout");
         try {
             User user = userDao.searchUsers(name)[0]; //just getting the 0th element because that's what you do in get user
-            user.checkout();
+            userDao.checkoutBasket(user);
             return new ResponseEntity<User>(user, HttpStatus.OK);
         } catch (Exception e) {
             LOG.log(Level.SEVERE,e.getLocalizedMessage());
