@@ -24,12 +24,21 @@ The UFUND project is a website that allows people to donate items to specific ca
 >  _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most
 > important user group and user goals._
 
+[Sprint 2] This project is a single page application meant to simulate
+a crowdfunding website for a charity cause of our choice. The website 
+will allow "helpers" to log in and purchase needs, and allow managers 
+to manage the needs in the system (add new ones, delete old ones, change 
+attributes)
+
 ### Glossary and Acronyms
 > _**[Sprint 2 & 4]** Provide a table of terms and acronyms._
 
 | Term | Definition |
 |------|------------|
 | SPA | Single Page |
+| API | Application Programming Interface |
+| HTML | HyperText Markup Language |
+| HTTP | HyperText Transfer Protocol |
 
 
 ## Requirements
@@ -43,6 +52,13 @@ This section describes the features of the application.
 ### Definition of MVP
 > _**[Sprint 2 & 4]** Provide a simple description of the Minimum Viable Product._
 
+[Sprint 2] Our MVP contains a single page application that presents the user with
+a login screen. If they log in as a helper, they can see and search a list
+of needs, along with adding/removing needs from their basket (which will 
+save if the user logs out and then back in). Furthermore, they can checkout
+needs. If the user chooses to log in as a manager, they can edit the attributes
+of any needs, along with adding new needs or deleting old ones. 
+
 ### MVP Features
 >  _**[Sprint 4]** Provide a list of top-level Epics and/or Stories of the MVP._
 
@@ -54,12 +70,19 @@ This section describes the features of the application.
 
 This section describes the application domain.
 
-![Domain Model](domain-model-placeholder.png)
+![Domain Model](5E Domain Model.png)
 
 > _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You
 > can discuss the more important domain entities and their relationship
 > to each other._
 
+[Sprint 2] The most important aspects of this project are the needs, as they are
+the object which will be "purchased". Along with them is the cupboard, which will
+store a list of all the needs on the system. This is the basis of the system. From
+there, users can store needs in their funding basket as well, which will be saved
+to a file, so it will persist if they log out. The user types are also quite important.
+If a manager logs in, they can manage and edit the cupboard. The helper can only
+see and search a list of needs, but cannot actually edit them.
 
 ## Architecture and Design
 
@@ -141,6 +164,8 @@ The design follows Low Coupling by minimizing direct dependencies between classe
 
 Our implementation adheres to Dependency Inversion by having higher-level modules depend on abstractions rather than concrete implementations. NeedDAO defines the contract for data persistence, allowing NeedFileDAO to be injected as a dependency. This makes the system more flexible and enables easy substitution of different persistence mechanisms in the future.
 
+The Open/Closed Principle is reflected in my code through the NeedDAO interface. By defining a contract for persistence operations like createNeed, getNeed, and deleteNeed, I can extend the system by adding new implementations (e.g., NeedDatabaseDAO) without modifying existing classes like CupboardController or NeedFileDAO. For example, if I want to switch from file-based storage to a database, I can create a new NeedDatabaseDAO that implements NeedDAO.
+
 
 
 > _**[Sprint 2, 3 & 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
@@ -166,6 +191,8 @@ Our implementation adheres to Dependency Inversion by having higher-level module
 > have not had any testing yet. Highlight the issues found during
 > acceptance testing and if there are any concerns._
 
+[Sprint 2] To date, we have had 12 user stories pass all acceptance criteria test.
+
 ### Unit Testing and Code Coverage
 > _**[Sprint 4]** Discuss your unit testing strategy. Report on the code coverage
 > achieved from unit testing of the code base. Discuss the team's
@@ -174,6 +201,9 @@ Our implementation adheres to Dependency Inversion by having higher-level module
 
 >_**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
+
+(CodeCoverage-S2.png)
+
 
 ## Ongoing Rationale
 >_**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
