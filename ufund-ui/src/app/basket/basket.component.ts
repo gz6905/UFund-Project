@@ -15,7 +15,7 @@ import { Location } from '@angular/common';
 export class BasketComponent {
 	needs: Need[] = [];
 	@Input() user?: User;
-	selectedQuantities: { [key: number]: number } = {}; // Store user input
+	selectedQuantities: { [key: number]: number } = {};
 
 	constructor(private needService: NeedsService, private userService: UserService, private route: ActivatedRoute, private location: Location) {}
 
@@ -53,7 +53,6 @@ export class BasketComponent {
     }
   
     console.log('Selected quantity:', quantity);
-  
     this.userService.addToBasket(username, id, quantity).subscribe(
       (response) => {
         console.log('Item added to basket:', response);
@@ -66,9 +65,15 @@ export class BasketComponent {
     );
   }
 
-  removeFromBasket(id: number){
-    this.userService.removeFromBasket('dummy', 1).subscribe(response => console.log(response));
-  }
+	removeFromBasket(id: number) {
+		this.userService.removeFromBasket(String(this.user?.username), id).subscribe(need => {this.user?.basket.splice(this.user?.basket.indexOf(need), 1);
+			const removedNeed = this.needs.find(n => n.id === id);
+			if (removedNeed) {
+				removedNeed.quantity += 1;
+			}
+			this.getNeeds();
+		});
+	}
 
 	checkoutBasket() {
 		if (!this.user || this.user.basket.length === 0) return;

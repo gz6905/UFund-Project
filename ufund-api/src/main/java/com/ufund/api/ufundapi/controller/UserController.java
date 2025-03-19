@@ -78,6 +78,7 @@ public class UserController {
         }
     }
 
+
     @GetMapping("/{name}/")
     public ResponseEntity<Need[]> getBasket(@PathVariable String name, @RequestParam boolean basket){
         LOG.info("GET /user/?basket=" + basket);
@@ -115,6 +116,7 @@ public class UserController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
 
     @PutMapping("/{name}/{id}")
     public ResponseEntity<Need> addToBasket(@PathVariable String name, @PathVariable int id, @RequestParam int quantity) {
@@ -173,22 +175,27 @@ public class UserController {
     }
 
 
-    @DeleteMapping("/{name}/{id}")
-    public ResponseEntity<Need> removeFromBasket(@PathVariable String name, @PathVariable int id){
-        LOG.info("DELETE /user/" + name + "/id/" + id);
-        try {
-            User user = userDao.searchUsers(name)[0]; //just getting the 0th element because that's what you do in get user
-            Need need = needDao.getNeed(id);
-            Need returnNeed = user.removeNeed(need);
-            if(returnNeed != null){
-                return new ResponseEntity<Need>(returnNeed, HttpStatus.OK);
-            }
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        } catch (Exception e) {
-            LOG.log(Level.SEVERE,e.getLocalizedMessage());
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+@DeleteMapping("/{name}/{id}")
+public ResponseEntity<Need> removeFromBasket(@PathVariable String name, @PathVariable int id) {
+    LOG.info("DELETE /user/" + name + "/id/" + id);
+    try {
+        User user = userDao.searchUsers(name)[0];
+        Need need = needDao.getNeed(id);
+        Need removedNeed = user.removeNeed(need);
+        
+        if (removedNeed != null) {
+            need.setQuantity(need.getQuantity() + removedNeed.getQuantity());
+            needDao.updateNeed(need);
+            return new ResponseEntity<>(removedNeed, HttpStatus.OK);
         }
+        
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    } catch (Exception e) {
+        LOG.log(Level.SEVERE, e.getLocalizedMessage());
+        return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
     }
+}
+
 
     
     @DeleteMapping("/{name}/checkout")

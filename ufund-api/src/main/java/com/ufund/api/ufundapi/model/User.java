@@ -108,13 +108,10 @@ public class User {
      * @return The removed need
      */
 
-    public Need removeNeed(Need need){
-        int index = basket.indexOf(need);
-        if(index >= 0){
-            Need thisNeed = basket.get(index);
-            basket.remove(index);
-            return thisNeed;
-        }
+    public Need removeNeed(Need need) {
+        for (int i = 0; i < basket.size(); i++) {
+            if (basket.get(i).getId() == need.getId()) {
+                return basket.remove(i);}}
         return null;
     }
 

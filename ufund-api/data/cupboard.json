@@ -1,19 +1,7 @@
 [ {
-  "name" : "Food",
-  "cost" : 5.0,
-  "id" : 1,
-  "quantity" : 79,
-  "type" : "Essentials"
-}, {
-  "name" : "Water",
-  "cost" : 2.0,
-  "id" : 2,
-  "quantity" : 99,
-  "type" : "Essentials"
-}, {
   "name" : "Bricks",
   "cost" : 20.0,
-  "id" : 4,
-  "quantity" : 99,
+  "id" : 8,
+  "quantity" : 95,
   "type" : "Building"
 } ]

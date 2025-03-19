@@ -29,11 +29,12 @@ export class CupboardComponent {
     this.needService.addNeed({name, cost, quantity, type} as Need).subscribe(need => {this.needs.push(need)});
   }
 
-  delete(need: Need){
-    this.needs.filter(n => n !== need);
-    this.needService.deleteNeed(need.id).subscribe(need => this.needs.splice(this.needs.indexOf(need), 1));
+  delete(need: Need) {
+    this.needService.deleteNeed(need.id).subscribe(() => {
+      this.needs = this.needs.filter(n => n !== need);
+    });
   }
-
+  
   update(name: string, cost: number, quantity: number, type: string, id: number){
     this.needService.updateNeed({name, cost, quantity, type, id} as Need).subscribe();
   }

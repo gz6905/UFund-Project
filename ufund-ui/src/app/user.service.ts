@@ -29,9 +29,6 @@ export class UserService {
   }
 
   removeFromBasket(name: string, id: number): Observable<Need>{
-    console.log('id:', this.userUrl);
-    console.log('user:', name);
-    console.log('id:', id);
     return this.http.delete<Need>(`${this.userUrl}/${name}/${id}`);
   }
 
