@@ -8,12 +8,36 @@
   "username" : "dummy",
   "password" : "dummypass",
   "role" : "USER",
-  "basketSize" : 0,
-  "basket" : [ ]
+  "basketSize" : 1,
+  "basket" : [ {
+    "name" : "Food",
+    "cost" : 5.0,
+    "id" : 1,
+    "quantity" : 1,
+    "type" : "Essentials"
+  } ]
 }, {
   "username" : "user1",
   "password" : "userpass",
   "role" : "USER",
-  "basketSize" : 0,
-  "basket" : [ ]
+  "basketSize" : 3,
+  "basket" : [ {
+    "name" : "Food",
+    "cost" : 5.0,
+    "id" : 1,
+    "quantity" : 10,
+    "type" : "Essentials"
+  }, {
+    "name" : "Water",
+    "cost" : 2.0,
+    "id" : 2,
+    "quantity" : 10,
+    "type" : "Essentials"
+  }, {
+    "name" : "Bricks",
+    "cost" : 20.0,
+    "id" : 3,
+    "quantity" : 10,
+    "type" : "Building"
+  } ]
 } ]

@@ -1,13 +1,19 @@
 [ {
-  "name" : "adsf",
-  "cost" : 11.0,
-  "id" : 2,
-  "quantity" : 11,
-  "type" : "abb"
+  "name" : "Food",
+  "cost" : 5.0,
+  "id" : 1,
+  "quantity" : 69,
+  "type" : "Essentials"
 }, {
-  "name" : "testtest",
-  "cost" : 69.0,
+  "name" : "Water",
+  "cost" : 2.0,
+  "id" : 2,
+  "quantity" : 80,
+  "type" : "Essentials"
+}, {
+  "name" : "Bricks",
+  "cost" : 20.0,
   "id" : 3,
-  "quantity" : 420,
-  "type" : "test type"
+  "quantity" : 80,
+  "type" : "Building"
 } ]

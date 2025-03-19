@@ -24,14 +24,14 @@ export class UserService {
     return this.http.get<User>(`${this.userUrl}/${username}`);
   }
 
-  addToBasket(username: string, needId: number, quantity: number) {
-    return this.http.put(`http://localhost:8080/users/${username}/${needId}`, quantity);
-  }  
+  addToBasket(username: string, needId: number, quantity: number): Observable<Need> {
+    return this.http.put<Need>(`${this.userUrl}/${username}/${needId}?quantity=${quantity}`, {});
+  }
 
   removeFromBasket(name: string, id: number): Observable<Need>{
     return this.http.delete<Need>(`${this.userUrl}/${name}/${id}`);
   }
-
+  
   checkoutBasket(name: string): Observable<User>{
     return this.http.delete<User>(`${this.userUrl}/${name}/checkout`);
   }

@@ -117,15 +117,26 @@ public class UserController {
     }
 
     @PutMapping("/{name}/{id}")
-    public ResponseEntity<Need> addToBasket(@PathVariable String name, @PathVariable int id){
-        LOG.info("POST /user/" + name + "/id/" + id);
+    public ResponseEntity<Need> addToBasket(@PathVariable String name, @PathVariable int id, @RequestParam int quantity) {
+        LOG.info("PUT /user/" + name + "/id/" + id + "?quantity=" + quantity);
         try {
-            User user = userDao.searchUsers(name)[0]; //just getting the 0th element because that's what you do in get user
+            User user = userDao.searchUsers(name)[0]; 
             Need need = needDao.getNeed(id);
-            user.addNeed(need);
-            return new ResponseEntity<Need>(need, HttpStatus.OK);
+            
+            if (need == null || quantity > need.getQuantity()) {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
+    
+            need.setQuantity(need.getQuantity() - quantity);
+            needDao.updateNeed(need);
+    
+            Need selectedNeed = new Need(need.getName(), need.getCost(), need.getId(), quantity, need.getType());
+            user.addNeed(selectedNeed);
+            userDao.updateUser(user);
+    
+            return new ResponseEntity<>(selectedNeed, HttpStatus.OK);
         } catch (Exception e) {
-            LOG.log(Level.SEVERE,e.getLocalizedMessage());
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
@@ -161,6 +172,7 @@ public class UserController {
         }
     }
 
+
     @DeleteMapping("/{name}/{id}")
     public ResponseEntity<Need> removeFromBasket(@PathVariable String name, @PathVariable int id){
         LOG.info("DELETE /user/" + name + "/id/" + id);
@@ -178,6 +190,7 @@ public class UserController {
         }
     }
 
+    
     @DeleteMapping("/{name}/checkout")
     public ResponseEntity<User> checkoutBasket(@PathVariable String name){
         LOG.info("DELETE /user/" + name + "/checkout");
