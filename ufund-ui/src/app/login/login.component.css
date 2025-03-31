@@ -1,3 +1,28 @@
+h1 {
+    text-align: left;
+    font-size: 40px;
+    font-family: Helvetica, serif;
+}
+h2 {
+    font-size: 30px;
+    font-family: Helvetica, serif;
+}
+h4 {
+    position: fixed;
+    right: 0;
+    bottom  : 0;
+}
+img {
+    content: url("test.jpg");
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px;
+    width: 150px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+  }
+
 .login-container {
 	display: flex;
 	flex-direction: column;
