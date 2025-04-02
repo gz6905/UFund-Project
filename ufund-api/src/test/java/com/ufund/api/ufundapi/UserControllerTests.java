@@ -245,10 +245,17 @@ public class UserControllerTests {
     void testRemoveFromBasket_Success() throws IOException {
         User user = new User("user1", "password", "USER");
         Need need = new Need("Blanket", 15.99f, 1, 10, "Clothing");
-        user.addNeed(need);
+        
+        // Make sure the user has the need in their basket
+        userDAO.addToBasket(user,need);
+        
+        // Mock the DAO calls properly
         when(userDAO.searchUsers("user1")).thenReturn(new User[] { user });
         when(needDAO.getNeed(1)).thenReturn(need);
-
+        
+        // Mock the removeFromBasket operation
+        when(userDAO.removeFromBasket(user, need)).thenReturn(need);
+        
         ResponseEntity<Need> response = userController.removeFromBasket("user1", 1);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());

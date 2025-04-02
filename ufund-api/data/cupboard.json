@@ -2,7 +2,7 @@
   "name" : "Food",
   "cost" : 5.0,
   "id" : 1,
-  "quantity" : 100,
+  "quantity" : 84,
   "type" : "Essentials"
 }, {
   "name" : "Water",
@@ -26,24 +26,24 @@
   "name" : "Beans",
   "cost" : 3.5,
   "id" : 5,
-  "quantity" : 120,
+  "quantity" : 98,
   "type" : "Food"
 }, {
   "name" : "Medical Kits",
   "cost" : 25.0,
   "id" : 6,
-  "quantity" : 50,
+  "quantity" : 40,
   "type" : "Health"
 }, {
   "name" : "School Supplies",
   "cost" : 20.0,
   "id" : 8,
-  "quantity" : 100,
+  "quantity" : 50,
   "type" : "Education"
 }, {
   "name" : "Burger",
-  "cost" : 12.0,
-  "id" : 10,
-  "quantity" : 67,
+  "cost" : 6.0,
+  "id" : 11,
+  "quantity" : 50,
   "type" : "Food"
 } ]
