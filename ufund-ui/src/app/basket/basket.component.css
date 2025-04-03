@@ -1,0 +1,62 @@
+.title {
+    position: fixed;
+    width: 100%;
+    background-color: rgb(93, 93, 93);
+    text-align: center;
+    height: 70px;
+    font-size: 50px;
+    font-family: Helvetica, serif;
+    left: 0;
+    top: 0;
+    margin: 0;  
+}
+.basket {
+    position: fixed;
+    top: 20%;
+    right: 2%;
+}
+.available {
+    position: fixed;
+    top: 20%;
+}
+.button1 {
+    position: fixed;
+    bottom: 5%;
+    left: 50%;
+    width: 100px;
+    height: 50px;
+    margin-left: -50px;
+}
+li {
+    list-style-type: square;
+    align-items: center;
+}
+
+.c1 {
+    float: inline-start;
+    width: 150px;
+}
+.c2 {
+    float: inline-start;
+    width: 80px;
+}
+.c3 {
+    float: inline-start;
+    width: 80px;
+}
+.c4 {
+    float: inline-start;
+    width: 80px;
+}
+.c5 {
+    float: inline-start;
+    width: 80px;
+}
+.c6 {
+    float: inline-start;
+    width: 80px;
+}
+.c7 {
+    float: inline-start;
+    width: 100px;
+}
