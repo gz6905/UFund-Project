@@ -1,0 +1,78 @@
+li {
+    list-style-type: square;
+    align-items: center;
+}
+.button1 {
+    position: fixed;
+    bottom: 5%;
+    left: 50%;
+    width: 100px;
+    height: 50px;
+    margin-left: -50px;
+}
+.categories {
+    list-style-type: square;
+    align-items: center;
+}
+.c1 {
+    float: inline-start;
+    left: 10%;
+    width: 158px;
+}
+.c2 {
+    float: inline-start;
+    width: 156px;
+}
+.c3 {
+    float: inline-start;
+    width: 157px;
+}
+.c4 {
+    width: 150px;
+}
+.Manager{
+    left: 0px;
+}
+input {
+    width: 150px;
+}
+.i1 {
+    left: 400px;
+}
+h1 {
+    font-family: Helvetica, serif;
+}
+.n1 {
+    margin-left: 20px;
+    float: inline-start;
+    width: 168px;
+}
+.n2 {
+    float: inline-start;
+    width: 166px;
+}
+.n3 {
+    float: inline-start;
+    width: 168px;
+}
+.n4::after {
+    float: inline-start;
+    width: 160px;
+}
+.nn1 {
+    margin-left: 20px;
+    width: 150px;
+    margin-right: 10px;
+}
+.nn2 {
+    width: 150px;
+    margin-right: 10px;
+}
+.nn3 {
+    width: 150px;
+    margin-right: 10px;
+}
+.nn4 {
+    width: 150px;
+    margin-right: 10px;
+}

@@ -1,9 +1,15 @@
-<h2>Cupboard</h2>
+<h1>Cupboard</h1>
+<ul class = "categories">
+    <label class = "c1">Name</label>
+    <label class = "c2">Cost</label>
+    <label class = "c3">Quantity</label>
+    <label class = "c4">Type</label>
+</ul>
 <div class="Manager">
-    <ul>
+    <ul class = "list1">
         <li *ngFor="let need of needs">
             <!--{{need.name}}, {{need.quantity}}, ${{need.cost}}-->
-            <input value="{{need.name}}" type="text" #name/>
+            <input class = "i1" value="{{need.name}}" type="text" #name/>
             <input value="{{need.cost}}" type="number" #cost/>
             <input value="{{need.quantity}}" type="number" #quantity/>
             <input value="{{need.type}}" type="text" #type/>
@@ -12,18 +18,17 @@
         </li>
     </ul>
 </div>
+<h1>Add A New Need</h1>
+<label class = "n1">Name</label>
+<label class = "n2">Cost</label>
+<label class = "n3">Quantity</label>
+<label class = "n4">Type</label>
 <form>
-    <h1>New Need</h1>
-    <label for="needName">Name: </label>
-    <input id="needName" type="text" #needName/>
-    <label for="needCost">Cost: </label>
-    <input id="needCost" type="number" #needCost/>
-    <label for="needQuantity">Quantity: </label>
-    <input id="needQuantity" type="number" #needQuantity/>
-    <label for="needType">Type: </label>
-    <input id="needType" type="text" #needType/>
-
+    <input class = "nn1" id="needName" type="text" #needName/>
+    <input class = "nn2" id="needCost" type="number" #needCost/>
+    <input class = "nn3" id="needQuantity" type="number" #needQuantity/>
+    <input class = "nn4" id="needType" type="text" #needType/>
     <button type="submit" (click)="add(needName.value, needCost.valueAsNumber, needQuantity.valueAsNumber, needType.value); 
-    needName.value=''; needCost.value=''; needQuantity.value='';needType.value=''">add need</button>
+        needName.value=''; needCost.value=''; needQuantity.value='';needType.value=''">add need</button>
 </form>
-<button (click)="logout()">Log out</button>
+<button class = "button1" (click)="logout()">Log out</button>
