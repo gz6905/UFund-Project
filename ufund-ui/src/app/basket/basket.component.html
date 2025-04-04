@@ -23,10 +23,12 @@
     <ul>
 	    <h1>{{ user?.username }}'s basket</h1>
 	    <li *ngFor="let need of user?.basket">
-	    	{{ need.name }}, {{ need.quantity }} in cart, ${{ need.cost }}
-		        <button type="button" (click)="removeFromBasket(need.id)">Remove</button>
+            <div class = "i1">{{ need.name }}</div>
+            <div class = "i2">{{ need.quantity }} in cart</div>
+            <div class = "i3">${{ need.cost }}</div>
+		    <button class = "i4" type="button" (click)="removeFromBasket(need.id)">Remove</button>
     	</li>
-	    <button type="button" (click)="checkoutBasket()">Checkout</button>
+	    <button class="checkout" type="button" (click)="checkoutBasket()">Checkout</button>
     </ul>
 </div>
 <button class = "button1" (click)="logout()">Log out</button>

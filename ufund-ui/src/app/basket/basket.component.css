@@ -13,7 +13,7 @@
 .basket {
     position: fixed;
     top: 20%;
-    right: 2%;
+    left: 50%;
 }
 .available {
     position: fixed;
@@ -58,5 +58,22 @@ li {
 }
 .c7 {
     float: inline-start;
+    width: 100px;
+}
+
+
+.i1 {
+    float: inline-start;
+    width: 150px;
+}
+.i2 {
+    float: inline-start;
+    width: 80px;
+}
+.i3 {
+    float: inline-start;
+    width: 80px;
+}
+.i4 {
     width: 100px;
 }
