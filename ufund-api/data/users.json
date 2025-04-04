@@ -14,12 +14,6 @@
   "username" : "user1",
   "password" : "userpass",
   "role" : "USER",
-  "basketSize" : 1,
-  "basket" : [ {
-    "name" : "Beans",
-    "cost" : 3.5,
-    "id" : 5,
-    "quantity" : 12,
-    "type" : "Food"
-  } ]
+  "basketSize" : 0,
+  "basket" : [ ]
 } ]

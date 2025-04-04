@@ -1,11 +1,12 @@
 <h1>Humanitarian Aid for Africa</h1>
 
 <div class="login-container">
-	<h2>Login</h2>
-	<form (submit)="login()">
+	<h2>Login / Sign Up</h2>
+	<form (submit)="login(false)">
 		<input type="text" placeholder="Username" [(ngModel)]="username" name="username" required />
 		<input type="password" placeholder="Password" [(ngModel)]="password" name="password" required />
-		<button type="submit">Login</button>
+		<button type="button" (click)="login(false)">Login</button>
+		<button type="button" (click)="login(true)">Sign Up</button>
 	</form>
 </div>
 <img src = "test.jpg" alt = "oops">

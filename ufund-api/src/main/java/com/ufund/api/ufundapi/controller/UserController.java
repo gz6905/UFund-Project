@@ -102,20 +102,23 @@ public class UserController {
     public ResponseEntity<User> createUser(@RequestBody User user) {
         LOG.info("POST /users " + user.getUsername());
         try {
-            if (!user.getRole().equalsIgnoreCase("ADMIN") && !user.getRole().equalsIgnoreCase("USER")) {
-                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            User[] existingUsers = userDao.searchUsers(user.getUsername());
+            if (existingUsers.length > 0) {
+                return new ResponseEntity<>(HttpStatus.CONFLICT);
+            }
+    
+            if (!"USER".equalsIgnoreCase(user.getRole())) {
+                return new ResponseEntity<>(HttpStatus.FORBIDDEN);
             }
     
             User newUser = userDao.createUser(user);
-            if (newUser == null) {
-                return new ResponseEntity<>(HttpStatus.CONFLICT);
-            }
             return new ResponseEntity<>(newUser, HttpStatus.CREATED);
         } catch (IOException e) {
             LOG.log(Level.SEVERE, "Error creating user", e);
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+    
 
 
     @PutMapping("/{name}/{id}")
