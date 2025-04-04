@@ -3,6 +3,9 @@ import { Need } from '../need';
 import { NeedsService } from '../needs.service';
 import { NgFor } from '@angular/common';
 import { Location } from '@angular/common';
+import { BundlesService } from '../bundles.service';
+import { Router } from '@angular/router';
+import { Bundle } from '../bundle';
 
 @Component({
   selector: 'app-cupboard',
@@ -12,8 +15,9 @@ import { Location } from '@angular/common';
 })
 export class CupboardComponent {
   needs: Need[] = [];
+  bundles: Bundle[] = [];
 
-  constructor(private needService: NeedsService, private location: Location){}
+  constructor(private needService: NeedsService, private location: Location, private bundleService: BundlesService, private router: Router){}
 
   ngOnInit(): void{
     this.getNeeds();
@@ -41,5 +45,21 @@ export class CupboardComponent {
 
   logout(){
     this.location.back();
+  }
+
+  editBundle(bundle: Bundle){
+    if(this.bundles.includes(bundle)){
+      this.router.navigate([`bundle/${bundle.name}`]);
+    }
+  }
+
+  createBundle(name: string){
+    this.bundleService.createBundle(name).subscribe(bundle => {this.bundles.push(bundle); this.editBundle(bundle)});
+  }
+
+  deleteBundle(bundle: Bundle){
+    this.bundleService.deleteBundle(bundle.name).subscribe(() => {
+      this.bundles = this.bundles.filter(n => n !== bundle);
+    });
   }
 }
