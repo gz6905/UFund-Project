@@ -1,0 +1,34 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Bundle } from './bundle';
+import { Observable } from 'rxjs';
+import { Need } from './need';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class BundlesService {
+  httpOptions = {
+    headers: new HttpHeaders({ 'Content-Type': 'application/json'})
+  };
+
+  private bundlesURL = "http://localhost:8080/bundles"
+
+  constructor(private http: HttpClient) { }
+
+  getBundle(name: string): Observable<Bundle>{
+    return this.http.get<Bundle>(`${this.bundlesURL}/${name}`)
+  }
+
+  addNeed(name: string, need: Need): Observable<Need>{
+    return this.http.put<Need>(`${this.bundlesURL}/${name}`, need, this.httpOptions)
+  }
+
+  createBundle(name: string): Observable<Bundle>{
+    return this.http.post<Bundle>(`${this.bundlesURL}/${name}`, name, this.httpOptions)
+  }
+
+  removeNeed(name: string, need: Need): Observable<Need>{
+    return this.http.delete<Need>(`${this.bundlesURL}/${name}/remove`, {body: need})
+  }
+}
