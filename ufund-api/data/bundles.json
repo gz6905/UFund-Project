@@ -1,0 +1,22 @@
+[ {
+  "name" : "hello",
+  "needs" : [ {
+    "name" : "Food",
+    "cost" : 5.0,
+    "id" : 1,
+    "quantity" : 3,
+    "type" : "Essentials"
+  }, {
+    "name" : "Bricks",
+    "cost" : 20.0,
+    "id" : 3,
+    "quantity" : 4,
+    "type" : "Building"
+  }, {
+    "name" : "Beans",
+    "cost" : 3.5,
+    "id" : 5,
+    "quantity" : 5,
+    "type" : "Food"
+  } ]
+} ]

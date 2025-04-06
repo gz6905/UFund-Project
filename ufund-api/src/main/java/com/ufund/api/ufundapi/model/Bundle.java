@@ -29,13 +29,24 @@ public class Bundle {
         return needs;
     }
 
-    public void addNeed(Need need){
+    public Need addNeed(Need need, int number){
+        for(int i = 0; i < needs.size(); i++){
+            if(needs.get(i).getName().equals(need.getName())){
+                needs.get(i).setQuantity(needs.get(i).getQuantity() + number);
+                return needs.get(i);
+            }
+        }
         needs.add(need);
+        return need;
     }
 
     public Need removeNeed(Need need){
-        int i = needs.indexOf(need);
-        needs.remove(i);
+        int i = 0;
+        for(int j = 0; j < needs.size(); j++){
+            if(needs.get(i).getName().equals(need.getName())){
+                needs.remove(i);
+            }
+        }
         return need;
     }
 }

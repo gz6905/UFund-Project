@@ -30,13 +30,24 @@ public class BundleController {
         this.needDAO = needDAO;
         this.bundleDAO = bundleDAO;
     }
-
+ 
     @GetMapping("/{name}")
     public ResponseEntity<Bundle> getBundle(@PathVariable String name) throws IOException {
         LOG.info("GET " + name);
         try{
             Bundle bundle = bundleDAO.getBundle(name);
             return new ResponseEntity<Bundle>(bundle, HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<Bundle[]> getBundles() throws IOException{
+        LOG.info("GET ALL");
+        try {
+            Bundle[] bundles = bundleDAO.getBundles();
+            return new ResponseEntity<Bundle[]>(bundles, HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -54,14 +65,15 @@ public class BundleController {
     }
 
 
-    @PutMapping("/{name}")
-    public ResponseEntity<Need> addNeed(@PathVariable String name, @RequestBody Need need) {
+    @PutMapping("/{name}/{number}")
+    public ResponseEntity<Need> addNeed(@PathVariable String name, @RequestBody Need need, @PathVariable int number) {
         LOG.info("PUT " + name);
         try{
             Need temp = needDAO.findNeeds(need.getName())[0];
+            Need newNeed = new Need(temp.getName(), temp.getCost(), temp.getId(), number, temp.getType());
             if(temp != null){
-                bundleDAO.addToBundle(name, temp);
-                return new ResponseEntity<Need>(temp, HttpStatus.OK);
+                Need addNeed = bundleDAO.addToBundle(name, newNeed, number);
+                return new ResponseEntity<Need>(addNeed, HttpStatus.OK);
             }
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }catch(Exception e){

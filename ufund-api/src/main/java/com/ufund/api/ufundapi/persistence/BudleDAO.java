@@ -55,6 +55,11 @@ public class BudleDAO {
         }
     }
 
+    public Bundle[] getBundles() throws IOException{
+        Bundle[] bundleArray = new Bundle[bundles.size()];
+        return bundles.values().toArray(bundleArray);
+    }
+
     public void destroyBundle(String name) throws IOException{
         if(bundles.containsKey(name)){
             bundles.remove(name);
@@ -62,10 +67,11 @@ public class BudleDAO {
         }
     }
 
-    public void addToBundle(String name, Need need) throws IOException{
+    public Need addToBundle(String name, Need need, int number) throws IOException{
         Bundle bundle = bundles.get(name);
-        bundle.addNeed(need);
+        Need returnNeed = bundle.addNeed(need, number);
         save();
+        return returnNeed;
     }
 
     public void removeFromBundle(String name, Need need) throws IOException{
