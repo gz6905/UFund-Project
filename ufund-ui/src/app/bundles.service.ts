@@ -20,8 +20,12 @@ export class BundlesService {
     return this.http.get<Bundle>(`${this.bundlesURL}/${name}`)
   }
 
-  addNeed(name: string, need: Need): Observable<Need>{
-    return this.http.put<Need>(`${this.bundlesURL}/${name}`, need, this.httpOptions)
+  getBundles(): Observable<Bundle[]>{
+    return this.http.get<Bundle[]>(`${this.bundlesURL}/all`);
+  }
+
+  addNeed(name: string, need: Need, quantity: number): Observable<Need>{
+    return this.http.put<Need>(`${this.bundlesURL}/${name}/${quantity}`, need, this.httpOptions)
   }
 
   createBundle(name: string): Observable<Bundle>{
@@ -30,5 +34,9 @@ export class BundlesService {
 
   removeNeed(name: string, need: Need): Observable<Need>{
     return this.http.delete<Need>(`${this.bundlesURL}/${name}/remove`, {body: need})
+  }
+
+  deleteBundle(name: string): Observable<Bundle>{
+    return this.http.delete<Bundle>(`${this.bundlesURL}/${name}`)
   }
 }

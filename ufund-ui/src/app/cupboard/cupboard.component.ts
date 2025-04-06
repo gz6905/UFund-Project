@@ -21,10 +21,15 @@ export class CupboardComponent {
 
   ngOnInit(): void{
     this.getNeeds();
+    this.getBundles();
   }
 
   getNeeds(){
     this.needService.getNeeds().subscribe(needs => this.needs = needs);
+  }
+
+  getBundles(){
+    this.bundleService.getBundles().subscribe(bundles => this.bundles = bundles);
   }
 
   add(name: string, cost: number, quantity: number, type: string){
@@ -44,7 +49,7 @@ export class CupboardComponent {
   }
 
   logout(){
-    this.location.back();
+    this.router.navigate([""]);
   }
 
   editBundle(bundle: Bundle){
@@ -54,6 +59,13 @@ export class CupboardComponent {
   }
 
   createBundle(name: string){
+    for(let i = 0; i < this.bundles.length; i++){
+      if(this.bundles[i].name === name){
+        console.log("Already exists");
+        alert("Bundle already exists");
+        return;
+      }
+    }
     this.bundleService.createBundle(name).subscribe(bundle => {this.bundles.push(bundle); this.editBundle(bundle)});
   }
 

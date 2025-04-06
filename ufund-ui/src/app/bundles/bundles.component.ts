@@ -4,6 +4,7 @@ import { Bundle } from '../bundle';
 import { NeedsService } from '../needs.service';
 import { BundlesService } from '../bundles.service';
 import { ActivatedRoute } from '@angular/router';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-bundles',
@@ -19,23 +20,37 @@ export class BundlesComponent {
 
   ngOnInit(): void{
     this.getBundle();
-    this.getNeeds;
+    this.getNeeds();
   }
 
   getBundle(){
     const name = this.route.snapshot.paramMap.get('name')
-    this.bundleService.getBundle('name').subscribe(bundle => this.bundle = bundle)
+    this.bundleService.getBundle(String(name)).subscribe(bundle => this.bundle = bundle)
   }
 
   getNeeds(){
     this.needsService.getNeeds().subscribe(needs => this.needs = needs)
   }
 
-  addNeed(need: Need){
-    this.bundleService.addNeed(String(this.bundle?.name), need).subscribe()
+  addNeed(need: Need, quantity: number){
+    console.log(String(this.bundle?.name));
+    this.bundleService.addNeed(String(this.bundle?.name), need, quantity).subscribe(need => {
+      for(let i = 0; i < Number(this.bundle?.needs.length); i++){
+        if(this.bundle?.needs[i].name === need.name){
+          this.bundle.needs[i] = need;
+          return;
+        }
+      }
+      this.bundle?.needs.push(need);
+    });
   }
 
   removeNeed(need: Need){
-    this.bundleService.removeNeed(String(this.bundle?.name), need).subscribe()
+    const index: number = Number(this.bundle?.needs.indexOf(need));
+    this.bundleService.removeNeed(String(this.bundle?.name), need).subscribe(() => this.bundle?.needs.splice(index, 1))
+  }
+
+  logout(){
+    this.location.back();
   }
 }

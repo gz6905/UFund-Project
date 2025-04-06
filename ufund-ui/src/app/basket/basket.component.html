@@ -6,6 +6,15 @@
       <input type="number" [(ngModel)]="selectedQuantities[need.id]" [min]="1" [max]="need.quantity" />
       <button type="button" (click)="addToBasket(need.name, need.id, selectedQuantities[need.id])">Add to basket</button>
     </li>
+    <h1>Available bundles</h1>
+    <li *ngFor="let bundle of bundles">
+      {{bundle.name}} <button type="button" (click)="addBundle(bundle)">Add to basket</button>
+      <ul>
+        <li *ngFor="let need of bundle.needs">
+            {{need.name}}
+        </li>
+    </ul>
+    </li>
 </ul>
   
 

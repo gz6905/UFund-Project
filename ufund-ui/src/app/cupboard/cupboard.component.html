@@ -11,7 +11,25 @@
             <button type="button" (click)="update(name.value, cost.valueAsNumber, quantity.valueAsNumber, type.value, need.id)">Update</button>
         </li>
     </ul>
+    <ul>
+        <li *ngFor="let bundle of bundles">
+            {{bundle.name}}: 
+            <button type="button" (click)="editBundle(bundle)">Edit</button>
+            <button type="button" (click)="deleteBundle(bundle)">Delete</button>
+            <ul>
+                <li *ngFor="let need of bundle.needs">
+                    {{need.name}}
+                </li>
+            </ul>
+        </li>
+    </ul>
 </div>
+<form>
+    <h1>New Bundle</h1>
+    <label for="bundle">Name: </label>
+    <input id="bundle" type="text" #bundleName/>
+    <button type="submit" (click)="createBundle(bundleName.value)">create</button>
+</form>
 <form>
     <h1>New Need</h1>
     <label for="needName">Name: </label>
