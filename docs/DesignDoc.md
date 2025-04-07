@@ -70,7 +70,7 @@ of any needs, along with adding new needs or deleting old ones.
 
 This section describes the application domain.
 
-![Domain Model](5E Domain Model.png)
+![Domain Model](5E%20Domain%20Model.png)
 
 > _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You
 > can discuss the more important domain entities and their relationship
