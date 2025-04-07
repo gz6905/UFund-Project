@@ -185,7 +185,7 @@ public ResponseEntity<Need> removeFromBasket(@PathVariable String name, @PathVar
         User user = userDao.searchUsers(name)[0];
         Need need = needDao.getNeed(id);
 
-        Need removedNeed = user.removeNeed(need);
+        Need removedNeed = userDao.removeFromBasket(user, need);
         
         if (removedNeed != null) {
 

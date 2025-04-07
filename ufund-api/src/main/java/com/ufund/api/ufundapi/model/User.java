@@ -111,7 +111,8 @@ public class User {
     public Need removeNeed(Need need) {
         for (int i = 0; i < basket.size(); i++) {
             if (basket.get(i).getId() == need.getId()) {
-                return basket.remove(i);}}
+                return basket.remove(i);
+            }}
         return null;
     }
 

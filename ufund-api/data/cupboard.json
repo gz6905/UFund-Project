@@ -5,22 +5,16 @@
   "quantity" : 16,
   "type" : "Essentials"
 }, {
-  "name" : "Water",
-  "cost" : 2.0,
-  "id" : 2,
-  "quantity" : 176,
-  "type" : "Essentials"
-}, {
   "name" : "Bricks",
   "cost" : 20.0,
   "id" : 3,
-  "quantity" : 90,
+  "quantity" : 600,
   "type" : "Building"
 }, {
   "name" : "Rice",
   "cost" : 4.0,
   "id" : 4,
-  "quantity" : 149,
+  "quantity" : 179,
   "type" : "Food"
 }, {
   "name" : "Beans",

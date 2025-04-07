@@ -105,9 +105,9 @@ public class UserFileDAO implements UserDAO {
     @Override
     public Need removeFromBasket(User user, Need need) throws IOException{
         synchronized(users){
-            user.removeNeed(need);
+            Need removedNeed = user.removeNeed(need);
             save();
-            return need;
+            return removedNeed;
         }
     }
 
