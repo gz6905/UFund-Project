@@ -5,6 +5,9 @@ import { Need } from '../need';
 import { User } from '../user';
 import { NeedsService } from '../needs.service';
 import { Location } from '@angular/common';
+import { interval, Subscription } from 'rxjs';
+import { ChangeDetectorRef } from '@angular/core';  // Import this at the top
+
 
 @Component({
 	selector: 'app-basket',
@@ -13,17 +16,21 @@ import { Location } from '@angular/common';
 	styleUrl: './basket.component.css'
 })
 export class BasketComponent {
+    intervalSubscription: Subscription = new Subscription;
 	needs: Need[] = [];
     filteredNeeds: Need[] = [];
 	@Input() user?: User;
 	selectedQuantities: { [key: number]: number } = {};
+    private cdRef: ChangeDetectorRef | undefined;
 
 	constructor(private needService: NeedsService, private userService: UserService, private route: ActivatedRoute, private location: Location) {}
-
 	ngOnInit(): void {
 		this.getNeeds();
 		this.getUser();
     	this.filterNeeds("");
+        //this.intervalSubscription = interval(1000).subscribe(() => {
+        //    this.getNeeds();
+        //});
 	}
 
 	assignDefault() {
@@ -47,6 +54,11 @@ export class BasketComponent {
 	}
 
   	addToBasket(name: string, id: number, quantity: number) {
+        // If (in basket) {
+        //  updateBasketQuantity
+        //}
+        // NOTE - A NEW LIST SHOULD WORK TO UPDATE ANGULAR 
+        // - (cuz issue with remove from basket and new/old list)
     	const selectedNeed = this.needs.find(n => n.id === id);
   
 		if (!selectedNeed) {
@@ -66,6 +78,13 @@ export class BasketComponent {
 		}
 	
 		console.log('Selected quantity:', quantity);  // error checking
+        //if (this.user?.basket.filter(n => n.id === id).length != 0) {
+        //    var t = this.user?.basket.filter(n => n.id === id);
+        //    if (t != undefined) {
+        //        var g = t[0];
+        //        g.quantity += quantity;
+        //    }
+        //} else {
 		this.userService.addToBasket(username, id, quantity).subscribe(
 		(response) => {
 			console.log('Item added to basket:', response);
@@ -76,21 +95,30 @@ export class BasketComponent {
 		(error) => {
 			console.error('Error adding item to basket:', error);
 		});
+    //}
 	}
 
-	removeFromBasket(id: number) {
-		this.userService.removeFromBasket(String(this.user?.username), id).subscribe(need => {this.user?.basket.splice(this.user?.basket.indexOf(need), 1);
-			const removedNeed = this.needs.find(n => n.id === id);
-			if (removedNeed) {
-				removedNeed.quantity += 1;
-			}
-			this.getNeeds();
-		});
+    trackByFn(index: number, item: any): any {
+        return item.id; // Use a unique identifier like 'id'
+    }
+
+	removeFromBasket(need: Need) {
+
+        /// NOW THERE IS AN ISSUE WITH MULTIPLE OF THE SAME ITEM
+		this.userService.removeFromBasket(String(this.user?.username), need.id).subscribe(() => {
+            this.user!.basket = this.user!.basket.filter(n => n.id !== need.id && need.quantity !== need.quantity);
+            const removedNeed = this.needs.find(n => n.id === need.id && n.quantity === need.quantity);
+            if (removedNeed) {
+              removedNeed.quantity += 1;
+            }
+            this.getNeeds();
+          });
 	}
 
 	checkoutBasket() {
 		if (!this.user || this.user.basket.length === 0) return;
-		this.userService.checkoutBasket(this.user.username).subscribe(() => {
+		
+        this.userService.checkoutBasket(this.user.username).subscribe(() => {
 			this.user!.basket = [];
 			this.getNeeds();
 		});

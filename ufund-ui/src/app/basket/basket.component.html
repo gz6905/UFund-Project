@@ -22,11 +22,12 @@
 <div class="basket">
     <ul>
 	    <h1>{{ user?.username }}'s basket</h1>
-	    <li *ngFor="let need of user?.basket">
+	    <li *ngFor="let need of user?.basket"> <!--; trackBy: trackByFn; let i = index">-->
             <div class = "i1">{{ need.name }}</div>
             <div class = "i2">{{ need.quantity }} in cart</div>
-            <div class = "i3">${{ need.cost }}</div>
-		    <button class = "i4" type="button" (click)="removeFromBasket(need.id)">Remove</button>
+            <div class = "i3">${{ need.cost }} per unit</div>
+		    <button class = "i4" type="button" (click)="removeFromBasket(need)">Remove</button>
+            <!-- double check here that this doesn't remove the most recent need-->
     	</li>
 	    <button class="checkout" type="button" (click)="checkoutBasket()">Checkout</button>
     </ul>

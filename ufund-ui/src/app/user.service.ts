@@ -25,10 +25,14 @@ export class UserService {
   }
 
   addToBasket(username: string, needId: number, quantity: number): Observable<Need> {
+    // If (in basket) {
+    //  updateBasketQuantity
+    //}
     return this.http.put<Need>(`${this.userUrl}/${username}/${needId}?quantity=${quantity}`, {});
   }
 
   removeFromBasket(name: string, id: number): Observable<Need>{
+
     return this.http.delete<Need>(`${this.userUrl}/${name}/${id}`);
   }
 
