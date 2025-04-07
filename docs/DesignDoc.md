@@ -157,7 +157,7 @@ The Model layer includes Need.java, Cupboard.java, and User.java, which define t
 
 ## OO Design Principles
 
-The Single Responsibility Principle ensures that each class has a distinct and focused purpose. In our design, Need and Cupboard define the core data structures, NeedDAO and NeedFileDAO handle persistence, and CupboardController manages application logic. This separation allows for easier maintenance and modification, as changes to one aspect of the system do not affect unrelated functionality.
+The Single Responsibility Principle ensures that each class has a distinct and focused purpose. In our design, Need and Cupboard define the core data structures, NeedDAO and NeedFileDAO handle persistence, and CupboardController manages application logic. This separation allows for easier maintenance and modification, as changes to one aspect of the system do not affect unrelated functionality. This is also clearly demonstrated in the UI tier through classes like Basket and Cupboard, which focus exclusively on user interaction and display. The Basket class handles only the presentation of the user's basket contents and capturing input commands, while the Cupboard class manages solely the rendering of the cupboard's current state.
 
 The design follows Low Coupling by minimizing direct dependencies between classes. The use of NeedDAO as an interface ensures that changes to the underlying data storage mechanism have minimal impact on the rest of the system. This improves modularity and allows components to be developed and tested independently.
 
@@ -202,7 +202,7 @@ The Open/Closed Principle is reflected in my code through the NeedDAO interface.
 > those._
 
 (CodeCoverage-S2.png)
-
+(CodeCoverage-S3.png)
 
 ## Ongoing Rationale
 >_**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
