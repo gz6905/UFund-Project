@@ -1,3 +1,7 @@
+.h1 {
+    font-family: Helvetica, sans-serif;
+    font-size: 20px;
+}
 .title {
     position: fixed;
     width: 100%;
@@ -57,7 +61,6 @@ li {
     width: 80px;
 }
 .c7 {
-    float: inline-start;
     width: 100px;
 }
 
@@ -76,4 +79,13 @@ li {
 }
 .i4 {
     width: 100px;
+}
+.bund {
+    position: fixed;
+    top: 60%;
+    float: inline-start;
+}
+.b1 {
+    width: 200px;
+    float: inline-start;
 }

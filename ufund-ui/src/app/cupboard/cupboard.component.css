@@ -42,37 +42,18 @@ input {
 h1 {
     font-family: Helvetica, serif;
 }
-.n1 {
-    margin-left: 20px;
-    float: inline-start;
-    width: 168px;
-}
-.n2 {
-    float: inline-start;
-    width: 166px;
-}
-.n3 {
-    float: inline-start;
-    width: 168px;
-}
-.n4::after {
-    float: inline-start;
-    width: 160px;
-}
-.nn1 {
-    margin-left: 20px;
-    width: 150px;
-    margin-right: 10px;
+.b1 {
+    margin-left: 10px;
 }
 .nn2 {
-    width: 150px;
-    margin-right: 10px;
+    margin-left: 10px;
 }
 .nn3 {
-    width: 150px;
-    margin-right: 10px;
+    margin-left: 10px;
 }
 .nn4 {
-    width: 150px;
-    margin-right: 10px;
+    margin-left: 10px;
+}
+.nns {
+    margin-left: 10px;
 }
