@@ -9,13 +9,15 @@ import { AuthModule } from './auth/auth.module';
 import { FormsModule } from '@angular/forms';
 import { LoginComponent } from './login/login.component';
 import { BasketComponent } from './basket/basket.component';
+import { BundlesComponent } from './bundles/bundles.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     CupboardComponent,
     LoginComponent,
-    BasketComponent
+    BasketComponent,
+    BundlesComponent
   ],
   imports: [
     BrowserModule,

@@ -1,25 +1,49 @@
-.login-container {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
+h1 {
+    position: fixed;
+    width: 100%;
+    background-color: rgb(93, 93, 93);
+    text-align: center;
+    height: 70px;
+    font-size: 50px;
+    font-family: Helvetica, serif;
+    left: 0;
+    top: 0;
+    margin: 0;  
 }
-
+h2 {
+    text-align: center;
+    font-family: Helvetica, serif;
+    font-size: 35px;
+}
+.i1 {
+    content: url("test.jpg");
+    padding: 5px;
+    width: 150px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+}
+.login-container {
+    top: 40%;
+    margin-top: -50px;
+    left: 50%;
+    margin-left: -150px;
+    position: fixed;
+}
 form {
 	display: flex;
 	flex-direction: column;
 	width: 300px;
+    height: 50px;
 	gap: 10px;
 }
-
 input {
 	padding: 10px;
 	font-size: 20px;
 }
-
 button {
 	padding: 15px;
-	background-color: #007bff;
+	background-color: #265486;
 	color: white;
 	border: none;
 	cursor: pointer;

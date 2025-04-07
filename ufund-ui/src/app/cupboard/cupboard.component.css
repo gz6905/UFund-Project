@@ -1,0 +1,59 @@
+li {
+    list-style-type: square;
+    align-items: center;
+}
+.button1 {
+    position: fixed;
+    bottom: 5%;
+    left: 50%;
+    width: 100px;
+    height: 50px;
+    margin-left: -50px;
+}
+.categories {
+    list-style-type: square;
+    align-items: center;
+}
+.c1 {
+    float: inline-start;
+    left: 10%;
+    width: 158px;
+}
+.c2 {
+    float: inline-start;
+    width: 156px;
+}
+.c3 {
+    float: inline-start;
+    width: 157px;
+}
+.c4 {
+    width: 150px;
+}
+.Manager{
+    left: 0px;
+}
+input {
+    width: 150px;
+}
+.i1 {
+    left: 400px;
+}
+h1 {
+    font-family: Helvetica, serif;
+}
+.b1 {
+    margin-left: 10px;
+}
+.nn2 {
+    margin-left: 10px;
+}
+.nn3 {
+    margin-left: 10px;
+}
+.nn4 {
+    margin-left: 10px;
+}
+.nns {
+    margin-left: 10px;
+}
