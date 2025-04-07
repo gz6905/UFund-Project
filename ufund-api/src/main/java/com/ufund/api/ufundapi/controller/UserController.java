@@ -184,12 +184,17 @@ public ResponseEntity<Need> removeFromBasket(@PathVariable String name, @PathVar
     try {
         User user = userDao.searchUsers(name)[0];
         Need need = needDao.getNeed(id);
+
+        Need removedNeed = user.removeNeed(need);
         
-        if (need != null) {
-            Need removedNeed = userDao.removeFromBasket(user,need);
+        if (removedNeed != null) {
+
             need.setQuantity(need.getQuantity() + removedNeed.getQuantity());
+
             needDao.updateNeed(need);
+
             return new ResponseEntity<>(removedNeed, HttpStatus.OK);
+
         }
         
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);

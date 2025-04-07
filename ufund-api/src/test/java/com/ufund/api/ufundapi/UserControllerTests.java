@@ -245,22 +245,22 @@ public class UserControllerTests {
     void testRemoveFromBasket_Success() throws IOException {
         User user = new User("user1", "password", "USER");
         Need need = new Need("Blanket", 15.99f, 1, 10, "Clothing");
-        
-        // Make sure the user has the need in their basket
-        userDAO.addToBasket(user,need);
-        
-        // Mock the DAO calls properly
+
+        // Add the need to the user's basket directly
+        user.addNeed(need);
+
+        // Mock DAO calls
         when(userDAO.searchUsers("user1")).thenReturn(new User[] { user });
         when(needDAO.getNeed(1)).thenReturn(need);
-        
-        // Mock the removeFromBasket operation
-        when(userDAO.removeFromBasket(user, need)).thenReturn(need);
-        
+
+        // We no longer mock removeFromBasket because it's not used in the controller
+
         ResponseEntity<Need> response = userController.removeFromBasket("user1", 1);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(need, response.getBody());
     }
+
 
     @Test
     void testRemoveFromBasket_NeedNotFound() throws IOException {

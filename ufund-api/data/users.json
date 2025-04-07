@@ -32,6 +32,12 @@
   "username" : "user1",
   "password" : "userpass",
   "role" : "USER",
-  "basketSize" : 0,
-  "basket" : [ ]
+  "basketSize" : 1,
+  "basket" : [ {
+    "name" : "Water",
+    "cost" : 2.0,
+    "id" : 2,
+    "quantity" : 10,
+    "type" : "Essentials"
+  } ]
 } ]
