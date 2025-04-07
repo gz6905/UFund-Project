@@ -112,9 +112,21 @@ export class BasketComponent {
     }
 
 	removeFromBasket(need: Need) {
+        this.userService.removeFromBasket(String(this.user?.username), need.id).subscribe(
+            (response) => {
+                this.getUser();
+                const removedNeed = this.needs.find(n => n.id === need.id);
+                if (removedNeed) {
+                    removedNeed.quantity += need.quantity;
+                }
+            },
+            (error) => {
+                console.error('Error removing item from basket:', error);
+            }
+        );
 
         /// NOW THERE IS AN ISSUE WITH MULTIPLE OF THE SAME ITEM
-		this.userService.removeFromBasket(String(this.user?.username), need.id).subscribe(() => {
+		/**this.userService.removeFromBasket(String(this.user?.username), need.id).subscribe(() => {
             this.user!.basket = this.user!.basket.filter(n => n.id !== need.id && need.quantity !== need.quantity);
             const removedNeed = this.needs.find(n => n.id === need.id && n.quantity === need.quantity);
             if (removedNeed) {
@@ -122,6 +134,7 @@ export class BasketComponent {
             }
             this.getNeeds();
           });
+          this.getUser();*/
 	}
 
 	checkoutBasket() {
