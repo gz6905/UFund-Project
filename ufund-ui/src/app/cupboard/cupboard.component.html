@@ -1,20 +1,23 @@
 <h1>Cupboard</h1>
-<ul class = "categories">
-    <label class = "c1">Name</label>
-    <label class = "c2">Cost</label>
-    <label class = "c3">Quantity</label>
-    <label class = "c4">Type</label>
-</ul>
+<div class="categories">
+    <span>Name</span>
+    <span>Cost</span>
+    <span>Quantity</span>
+    <span>Type</span>
+</div>
+
 <div class="Manager">
     <ul class = "list1">
         <li *ngFor="let need of needs">
             <!--{{need.name}}, {{need.quantity}}, ${{need.cost}}-->
-            <input class = "i1" value="{{need.name}}" type="text" #name/>
-            <input value="{{need.cost}}" type="number" #cost/>
-            <input value="{{need.quantity}}" type="number" #quantity/>
-            <input value="{{need.type}}" type="text" #type/>
-            <button type="button" (click)="delete(need)">Delete</button>
-            <button type="button" (click)="update(name.value, cost.valueAsNumber, quantity.valueAsNumber, type.value, need.id)">Update</button>
+            <div class="box">
+                <input class = "i1" value="{{need.name}}" type="text" #name/>
+                <input value="{{need.cost}}" type="number" #cost/>
+                <input value="{{need.quantity}}" type="number" #quantity/>
+                <input value="{{need.type}}" type="text" #type/>
+                <button type="button" (click)="delete(need)">Delete</button>
+                <button type="button" (click)="update(name.value, cost.valueAsNumber, quantity.valueAsNumber, type.value, need.id)">Update</button>
+              </div>
         </li>
     </ul>
     <ul>
