@@ -69,7 +69,11 @@ public class BundleController {
     public ResponseEntity<Need> addNeed(@PathVariable String name, @RequestBody Need need, @PathVariable int number) {
         LOG.info("PUT " + name);
         try{
-            Need temp = needDAO.findNeeds(need.getName())[0];
+            Need[] foundNeeds = needDAO.findNeeds(need.getName());
+            if(foundNeeds == null || foundNeeds.length == 0){
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+            Need temp = foundNeeds[0];
             Need newNeed = new Need(temp.getName(), temp.getCost(), temp.getId(), number, temp.getType());
             if(temp != null){
                 Need addNeed = bundleDAO.addToBundle(name, newNeed, number);
@@ -85,7 +89,11 @@ public class BundleController {
     public ResponseEntity<Need> removeNeed(@PathVariable String name, @RequestBody Need need) {
         LOG.info("REMOVE NEED" + name);
         try{
-            Need temp = needDAO.findNeeds(need.getName())[0];
+            Need[] foundNeeds = needDAO.findNeeds(need.getName());
+            if(foundNeeds == null || foundNeeds.length == 0){
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+            Need temp = foundNeeds[0];
             if(temp != null){
                 bundleDAO.removeFromBundle(name, temp);
                 return new ResponseEntity<Need>(temp, HttpStatus.OK);
