@@ -140,9 +140,10 @@ export class BasketComponent {
 	checkoutBasket() {
 		if (!this.user || this.user.basket.length === 0) return;
 		
-        this.userService.checkoutBasket(this.user.username).subscribe(() => {
-			this.user!.basket = [];
-			this.getNeeds();
+        this.userService.checkoutBasket(this.user.username).subscribe((response) => {
+                this.user!.basket = [];
+                this.getUser();
+			    this.getNeeds();
 		});
 	}
 
