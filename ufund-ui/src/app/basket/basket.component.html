@@ -6,7 +6,6 @@
         <h1>Available needs</h1>
             <input #myInput placeholder="Search needs..." (input)="filterNeeds(myInput.value)" default = null/>
             <li *ngFor="let need of filteredNeeds">
-                <h4>
                 <div class="c1">{{ need.name }}</div>
                 <div class="c2">{{ need.quantity }}</div>
                 <div class="c3">available</div>
@@ -14,11 +13,23 @@
                 <div class="c5">{{ need.type }}</div>
                 <input class ="c6" type="number" [(ngModel)]="selectedQuantities[need.id]" [min]="1" [max]="need.quantity" />
                 <button class = "c7" type="button" (click)="addToBasket(need.name, need.id, selectedQuantities[need.id])">Add to basket</button>
-            </h4>
             </li>
     </ul>
 </div>
-
+<div class = "bund">
+<ul>
+    <h1>Available bundles</h1>
+    <li *ngFor="let bundle of bundles">
+        <div class = "b1">{{bundle.name}}</div>
+        <button type="button" (click)="addBundle(bundle)">Add to basket</button>
+        <ul>
+            <li *ngFor="let need of bundle.needs">
+                {{need.name}}: {{need.quantity}}
+            </li>
+        </ul>
+    </li>
+</ul>
+</div>
 <div class="basket">
     <ul>
 	    <h1>{{ user?.username }}'s basket</h1>

@@ -17,6 +17,18 @@
             <button type="button" (click)="update(name.value, cost.valueAsNumber, quantity.valueAsNumber, type.value, need.id)">Update</button>
         </li>
     </ul>
+    <ul>
+        <li *ngFor="let bundle of bundles">
+            {{bundle.name}}: 
+            <button type="button" (click)="editBundle(bundle)">Edit</button>
+            <button type="button" (click)="deleteBundle(bundle)">Delete</button>
+            <ul>
+                <li *ngFor="let need of bundle.needs">
+                    {{need.name}}
+                </li>
+            </ul>
+        </li>
+    </ul>
 </div>
 <h1>Add A New Need</h1>
 <label class = "n1">Name</label>
@@ -24,10 +36,22 @@
 <label class = "n3">Quantity</label>
 <label class = "n4">Type</label>
 <form>
-    <input class = "nn1" id="needName" type="text" #needName/>
-    <input class = "nn2" id="needCost" type="number" #needCost/>
-    <input class = "nn3" id="needQuantity" type="number" #needQuantity/>
-    <input class = "nn4" id="needType" type="text" #needType/>
+    <h1>New Bundle</h1>
+    <label for="bundle">Name: </label>
+    <input id="bundle" type="text" #bundleName/>
+    <button type="submit" (click)="createBundle(bundleName.value)">create</button>
+</form>
+<form>
+    <h1>New Need</h1>
+    <label for="needName">Name: </label>
+    <input id="needName" type="text" #needName/>
+    <label for="needCost">Cost: </label>
+    <input id="needCost" type="number" #needCost/>
+    <label for="needQuantity">Quantity: </label>
+    <input id="needQuantity" type="number" #needQuantity/>
+    <label for="needType">Type: </label>
+    <input id="needType" type="text" #needType/>
+
     <button type="submit" (click)="add(needName.value, needCost.valueAsNumber, needQuantity.valueAsNumber, needType.value); 
         needName.value=''; needCost.value=''; needQuantity.value='';needType.value=''">add need</button>
 </form>

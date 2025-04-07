@@ -1,13 +1,12 @@
 import { Component, Input } from '@angular/core';
 import { UserService } from '../user.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Need } from '../need';
 import { User } from '../user';
 import { NeedsService } from '../needs.service';
 import { Location } from '@angular/common';
-import { interval, Subscription } from 'rxjs';
-import { ChangeDetectorRef } from '@angular/core';  // Import this at the top
-
+import { Bundle } from '../bundle';
+import { BundlesService } from '../bundles.service';
 
 @Component({
 	selector: 'app-basket',
@@ -16,21 +15,31 @@ import { ChangeDetectorRef } from '@angular/core';  // Import this at the top
 	styleUrl: './basket.component.css'
 })
 export class BasketComponent {
-    intervalSubscription: Subscription = new Subscription;
 	needs: Need[] = [];
+	bundles: Bundle[] = [];
     filteredNeeds: Need[] = [];
 	@Input() user?: User;
 	selectedQuantities: { [key: number]: number } = {};
-    private cdRef: ChangeDetectorRef | undefined;
 
-	constructor(private needService: NeedsService, private userService: UserService, private route: ActivatedRoute, private location: Location) {}
+	constructor(private needService: NeedsService, private bundleService: BundlesService, private userService: UserService, private route: ActivatedRoute, private location: Location, private router: Router) {}
+
 	ngOnInit(): void {
 		this.getNeeds();
 		this.getUser();
     	this.filterNeeds("");
-        //this.intervalSubscription = interval(1000).subscribe(() => {
-        //    this.getNeeds();
-        //});
+		this.getBundles();
+	}
+
+	getBundles(){
+		this.bundleService.getBundles().subscribe(bundles => this.bundles = bundles);
+	}
+
+	addBundle(bundle: Bundle){
+		const bundleNeeds: Need[] = bundle.needs;
+		for(let i = 0; i < bundleNeeds.length; i++){
+			var need: Need = bundleNeeds[i];
+			this.addToBasket(String(this.user?.username), need.id, need.quantity)
+		}
 	}
 
 	assignDefault() {
@@ -125,6 +134,6 @@ export class BasketComponent {
 	}
 
 	logout() {
-		this.location.back();
+		this.router.navigate([""]);
 	}
 }
