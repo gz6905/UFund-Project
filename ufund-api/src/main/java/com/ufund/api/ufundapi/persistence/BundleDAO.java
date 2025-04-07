@@ -5,20 +5,20 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.TreeMap;
 
-import com.ufund.api.ufundapi.model.Need;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ufund.api.ufundapi.model.Bundle;
+import com.ufund.api.ufundapi.model.Need;
 
 @Component
-public class BudleDAO {
+public class BundleDAO {
     private Map<String, Bundle> bundles;
     private ObjectMapper objectMapper;
     private String filename;
 
-    public BudleDAO(@Value("${bundles.file}") String filename, ObjectMapper mapper) throws IOException{
+    public BundleDAO(@Value("${bundles.file}") String filename, ObjectMapper mapper) throws IOException{
         this.filename = filename;
         this.objectMapper = mapper;
         load();

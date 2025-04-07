@@ -17,16 +17,16 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.persistence.NeedDAO;
-import com.ufund.api.ufundapi.persistence.BudleDAO;
+import com.ufund.api.ufundapi.persistence.BundleDAO;
 
 @RestController
 @RequestMapping("/bundles")
 public class BundleController {
     private static final Logger LOG = Logger.getLogger(BundleController.class.getName());
     private NeedDAO needDAO;
-    private BudleDAO bundleDAO;
+    private BundleDAO bundleDAO;
 
-    public BundleController(NeedDAO needDAO, BudleDAO bundleDAO) {
+    public BundleController(NeedDAO needDAO, BundleDAO bundleDAO) {
         this.needDAO = needDAO;
         this.bundleDAO = bundleDAO;
     }

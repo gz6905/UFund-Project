@@ -103,7 +103,7 @@ public class UserController {
         LOG.info("POST /users " + user.getUsername());
         try {
             User[] existingUsers = userDao.searchUsers(user.getUsername());
-            if (existingUsers.length > 0) {
+            if (existingUsers != null && existingUsers.length > 0) {
                 return new ResponseEntity<>(HttpStatus.CONFLICT);
             }
     

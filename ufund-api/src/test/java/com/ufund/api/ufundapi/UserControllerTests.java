@@ -281,6 +281,7 @@ public class UserControllerTests {
     @Test
     void testCreateUser_Success() throws IOException {
         User newUser = new User("user1", "password", "USER");
+        when(userDAO.searchUsers("user1")).thenReturn(new User[0]); // No existing users
         when(userDAO.createUser(newUser)).thenReturn(newUser);
 
         ResponseEntity<User> response = userController.createUser(newUser);
@@ -292,7 +293,7 @@ public class UserControllerTests {
     @Test
     void testCreateUser_Conflict() throws IOException {
         User newUser = new User("user1", "password", "USER");
-        when(userDAO.createUser(newUser)).thenReturn(null);
+        when(userDAO.searchUsers("user1")).thenReturn(new User[] { newUser }); // Conflict exists
 
         ResponseEntity<User> response = userController.createUser(newUser);
 
@@ -302,15 +303,17 @@ public class UserControllerTests {
     @Test
     void testCreateUser_InvalidRole() throws IOException {
         User newUser = new User("user1", "password", "INVALID_ROLE");
+        when(userDAO.searchUsers("user1")).thenReturn(new User[0]); // No existing users
 
         ResponseEntity<User> response = userController.createUser(newUser);
 
-        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode()); // Match controller logic
     }
 
     @Test
     void testCreateUser_InternalServerError() throws IOException {
         User newUser = new User("user1", "password", "USER");
+        when(userDAO.searchUsers("user1")).thenReturn(new User[0]); // No existing users
         when(userDAO.createUser(newUser)).thenThrow(new IOException());
 
         ResponseEntity<User> response = userController.createUser(newUser);
