@@ -75,8 +75,7 @@ public class Bundle {
      * @return The removed Need object.
      */
     public Need removeNeed(Need need) {
-        int i = 0;
-        for (int j = 0; j < needs.size(); j++) {
+        for (int i = 0; i < needs.size(); i++) {
             if (needs.get(i).getName().equals(need.getName())) {
                 needs.remove(i);
             }
