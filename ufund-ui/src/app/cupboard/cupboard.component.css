@@ -1,36 +1,37 @@
-/* Matches the header layout */
-.categories,
-.box {
-    display: grid;
-    grid-template-columns: 150px 100px 100px 150px 80px 80px;
-    align-items: center;
-    gap: 10px;
-    padding: 10px;
-    width: 710px;
-}
-
+/****************** Cupboard ******************/
 .categories {
+    display: flex;
+    max-width: 840px;
     font-weight: bold;
-    border-bottom: 2px solid #ccc;
-    margin-bottom: 10px;
+    padding: 5px;
+    gap: 25px;
+    border-bottom: 1px solid;
 }
 
-.list1 {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.categories span {
+    width: 150px;
 }
 
-.list1 li {
+.Manager {
+    max-width: 840px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid;
+}
+
+.Manager ul {
+    padding-left: 0;
+}
+
+.Manager li {
     margin-bottom: 5px;
 }
 
 .box {
+    display: flex;
+    gap: 10px;
+    width: 840px;
     background-color: #ffffff;
-    padding: 8px;
-    border-radius: 6px;
-    transition: background-color 0.2s ease;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    padding: 1px;
 }
 
 .box:hover {
@@ -38,67 +39,131 @@
 }
 
 .box input {
-    padding: 4px 6px;
+    padding: 6px;
     border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
+    border-radius: 5px;
+    width: 150px;
 }
 
+.need-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* this is for all buttons on the page */
 button {
-    padding: 5px 10px;
+    padding: 6px 12px;
     border: none;
     background-color: #007bff;
     color: white;
-    border-radius: 4px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+    border-radius: 5px;
+    font-size: 14px;
 }
 
-button:hover {
-    background-color: #0056b3;
+
+/****************** Bundles ******************/
+.bundle-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
 }
 
-.c1 {
-    float: inline-start;
-    left: 10%;
-    width: 158px;
+.bundle-card {
+    background-color: #ffffff;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    padding: 15px;
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
-.c2 {
-    float: inline-start;
-    width: 156px;
+
+.bundle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
 }
-.c3 {
-    float: inline-start;
-    width: 157px;
+
+.bundle-name {
+    font-weight: bold;
+    font-size: 20px;
 }
-.c4 {
-    width: 150px;
+
+.bundle-buttons button {
+    margin-left: 5px;
 }
-.Manager{
-    left: 0px;
+
+.bundle-needs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
 }
-input {
-    width: 150px;
+
+/****************** New Bundle ******************/
+form {
+    padding: 10px;
+    background-color: #ffffff;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
-.i1 {
-    left: 400px;
+
+form .form-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
 }
-h1 {
-    font-family: Helvetica, serif;
+
+form .form-item label {
+    width: 80%;
+    font-weight: bold;
 }
-.b1 {
-    margin-left: 10px;
+
+form .form-item input {
+    width: 100%;
 }
-.nn2 {
-    margin-left: 10px;
+
+button.b1 {
+    margin-top: 10px;
 }
-.nn3 {
-    margin-left: 10px;
+
+.nns, .b1 {
+    align-self: flex-start;
 }
-.nn4 {
-    margin-left: 10px;
+
+/****************** New Need ******************/
+form {
+    background-color: #ffffff;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
-.nns {
-    margin-left: 10px;
+
+form .form-item label {
+    width: 12%;
+}
+
+button.nns {
+    margin-top: 5px;
+}
+
+/****************** Log out ******************/
+button.button1 {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    background-color: #007bff;
+    font-size: 15px;
 }

@@ -9,52 +9,69 @@
 <div class="Manager">
     <ul class = "list1">
         <li *ngFor="let need of needs">
-            <!--{{need.name}}, {{need.quantity}}, ${{need.cost}}-->
             <div class="box">
                 <input class = "i1" value="{{need.name}}" type="text" #name/>
                 <input value="{{need.cost}}" type="number" #cost/>
                 <input value="{{need.quantity}}" type="number" #quantity/>
                 <input value="{{need.type}}" type="text" #type/>
-                <button type="button" (click)="delete(need)">Delete</button>
-                <button type="button" (click)="update(name.value, cost.valueAsNumber, quantity.valueAsNumber, type.value, need.id)">Update</button>
+                <div class="need-buttons">
+                    <button type="button" (click)="delete(need)">Delete</button>
+                    <button type="button" (click)="update(name.value, cost.valueAsNumber, quantity.valueAsNumber, type.value, need.id)">Update</button>
+                </div>
               </div>
-        </li>
-    </ul>
-    <ul>
-        <li *ngFor="let bundle of bundles">
-            {{bundle.name}}: 
-            <button type="button" (click)="editBundle(bundle)">Edit</button>
-            <button type="button" (click)="deleteBundle(bundle)">Delete</button>
-            <ul>
-                <li *ngFor="let need of bundle.needs">
-                    {{need.name}}
-                </li>
-            </ul>
         </li>
     </ul>
 </div>
 
+<h1>Bundles</h1>
+<div class="bundle-section">
+    <div class="bundle-card" *ngFor="let bundle of bundles">
+        <div class="bundle-header">
+            <span class="bundle-name">{{bundle.name}}</span>
+            <div class="bundle-buttons">
+                <button type="button" (click)="editBundle(bundle)">Edit</button>
+                <button type="button" (click)="deleteBundle(bundle)">Delete</button>
+            </div>
+        </div>
 
+        <ul class="bundle-needs">
+            <li *ngFor="let need of bundle.needs">
+                {{need.name}} - Quantity: {{need.quantity}}, Cost: ${{need.cost}}
+            </li>
+        </ul>
+    </div>
+</div>
 
-
+<h1>New Bundle</h1>
 <form>
-    <h1>New Bundle</h1>
-    <label for="bundle">Name: </label>
-    <input id="bundle" type="text" #bundleName/>
-    <button class = "b1" type="submit" (click)="createBundle(bundleName.value)">create</button>
+    <div class="form-item">
+        <label for="bundle">Name: </label>
+        <input id="bundle" type="text" #bundleName/>
+    </div>
+    <button class="b1" type="submit" (click)="createBundle(bundleName.value)">Create</button>
 </form>
+
+<h1>New Need</h1>
 <form>
-    <h1>New Need</h1>
-    <label class="nn1" for="needName">Name: </label>
-    <input id="needName" type="text" #needName/>
-    <label class="nn2" for="needCost">Cost: </label>
-    <input id="needCost" type="number" #needCost/>
-    <label class="nn3" for="needQuantity">Quantity: </label>
-    <input id="needQuantity" type="number" #needQuantity/>
-    <label class="nn4" for="needType">Type: </label>
-    <input id="needType" type="text" #needType/>
+    <div class="form-item">
+        <label for="needName">Name: </label>
+        <input id="needName" type="text" #needName/>
+    </div>
+    <div class="form-item">
+        <label for="needCost">Cost: </label>
+        <input id="needCost" type="number" #needCost/>
+    </div>
+    <div class="form-item">
+        <label for="needQuantity">Quantity: </label>
+        <input id="needQuantity" type="number" #needQuantity/>
+    </div>
+    <div class="form-item">
+        <label for="needType">Type: </label>
+        <input id="needType" type="text" #needType/>
+    </div>
 
     <button class="nns" type="submit" (click)="add(needName.value, needCost.valueAsNumber, needQuantity.valueAsNumber, needType.value); 
-        needName.value=''; needCost.value=''; needQuantity.value='';needType.value=''">add need</button>
+        needName.value=''; needCost.value=''; needQuantity.value=''; needType.value=''">Add Need</button>
 </form>
-<button class = "button1" (click)="logout()">Log out</button>
+
+<button class="button1" (click)="logout()">Log out</button>
