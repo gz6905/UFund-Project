@@ -32,6 +32,12 @@
   "username" : "user1",
   "password" : "userpass",
   "role" : "USER",
-  "basketSize" : 0,
-  "basket" : [ ]
+  "basketSize" : 1,
+  "basket" : [ {
+    "name" : "Bricks",
+    "cost" : 20.0,
+    "id" : 3,
+    "quantity" : 10,
+    "type" : "Building"
+  } ]
 } ]
