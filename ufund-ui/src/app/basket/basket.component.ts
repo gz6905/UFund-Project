@@ -158,17 +158,4 @@ export class BasketComponent {
 	logout() {
 		this.router.navigate([""]);
 	}
-
-	getBasketTotal() {
-		if (this.user?.username) {
-			this.userService.getBasketTotal(this.user.username).subscribe(
-				(response) => {
-					this.totalCost = response;
-				},
-				(error) => {
-					console.error('Error fetching basket total:', error);
-				}
-			);
-		}
-	}
 }
