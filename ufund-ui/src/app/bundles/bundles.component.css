@@ -1,0 +1,110 @@
+/* Global Styles */
+body {
+    background-color: hsl(210, 17%, 98%);
+    font-family: Helvetica, sans-serif;
+    margin: 10px;
+    padding-top: 80px;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    margin-bottom: 10px;
+    font-family: Helvetica, sans-serif;
+}
+
+/* Bundle Details */
+.bundle-name {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.bundle-cost {
+    font-size: 20px;
+    color: #28a745;
+    font-weight: bold;
+}
+
+h3 {
+    margin-top: 20px;
+}
+
+/* Needs List */
+.needs-list {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 10px;
+    width: 500px;
+}
+
+.need-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 7px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.need-details span {
+    width: 10px;
+    text-align: left;
+}
+
+.need-details .need-name {
+    font-weight: bold;
+}
+
+.need-details button {
+    padding: 6px 12px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.need-details button:hover {
+    background-color: #0056b3;
+}
+
+.need-quantity-input {
+    width: 70px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+/* Available Needs */
+.available-needs {
+    margin-top: 40px;
+}
+
+.add-btn {
+    padding: 6px 12px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.add-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Go Back Button */
+.go-back-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: #fff;
+    font-size: 15px;
+}
