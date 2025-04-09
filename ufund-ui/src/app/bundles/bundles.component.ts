@@ -49,6 +49,7 @@ export class BundlesComponent {
   removeNeed(need: Need){
     const index: number = Number(this.bundle?.needs.indexOf(need));
     this.bundleService.removeNeed(String(this.bundle?.name), need).subscribe(() => this.bundle?.needs.splice(index, 1))
+    this.bundleService.findTotal(this.bundle as Bundle)
   }
 
   logout(){

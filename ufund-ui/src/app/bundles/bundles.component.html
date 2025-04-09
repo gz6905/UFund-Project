@@ -24,7 +24,7 @@
                 <div class="need-details">
                     <span class="need-name">{{need.name}}</span>
                     <span class="need-type">{{need.type}}</span>
-                    <input #quantity type="number" value="1" class="need-quantity-input"/>
+                    <input #quantity type="number" [max]="need.quantity" class="need-quantity-input"/>
                     <button class="add-btn" type="button" (click)="addNeed(need, quantity.valueAsNumber)">Add</button>
                 </div>
             </li>
