@@ -135,11 +135,25 @@ public class UserController {
             need.setQuantity(need.getQuantity() - quantity);
             needDao.updateNeed(need);
     
-            Need selectedNeed = new Need(need.getName(), need.getCost(), need.getId(), quantity, need.getType());
-            user.addNeed(selectedNeed);
-            userDao.updateUser(user);
-    
-            return new ResponseEntity<>(selectedNeed, HttpStatus.OK);
+            boolean flag = true;
+            Need[] basket = user.getBasket();
+            for(int i = 0; i < basket.length; i++){
+                if(basket[i].getId() == id){
+                    int oldQuantity = basket[i].getQuantity();
+                    basket[i].setQuantity(oldQuantity + quantity);
+                    flag = false;
+                    return new ResponseEntity<>(basket[i], HttpStatus.OK);
+                }
+            }
+             
+            if(flag){
+                Need selectedNeed = new Need(need.getName(), need.getCost(), need.getId(), quantity, need.getType());
+                user.addNeed(selectedNeed);
+                userDao.updateUser(user);
+                return new ResponseEntity<>(selectedNeed, HttpStatus.OK);
+            }
+ 
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         } catch (Exception e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);

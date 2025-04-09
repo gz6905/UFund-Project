@@ -4,7 +4,7 @@
     "name" : "Food",
     "cost" : 5.0,
     "id" : 1,
-    "quantity" : 7,
+    "quantity" : 9,
     "type" : "Essentials"
   }, {
     "name" : "Water",
