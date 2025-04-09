@@ -4,7 +4,7 @@
     "name" : "Food",
     "cost" : 5.0,
     "id" : 1,
-    "quantity" : 9,
+    "quantity" : 5,
     "type" : "Essentials"
   }, {
     "name" : "Water",
@@ -12,5 +12,20 @@
     "id" : 2,
     "quantity" : 5,
     "type" : "Essentials"
+  } ]
+}, {
+  "name" : "Test",
+  "needs" : [ {
+    "name" : "Rice",
+    "cost" : 4.0,
+    "id" : 4,
+    "quantity" : 10,
+    "type" : "Food"
+  }, {
+    "name" : "Bricks",
+    "cost" : 20.0,
+    "id" : 3,
+    "quantity" : 5,
+    "type" : "Building"
   } ]
 } ]
