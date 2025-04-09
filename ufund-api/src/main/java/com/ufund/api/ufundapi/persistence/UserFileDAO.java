@@ -118,4 +118,9 @@ public class UserFileDAO implements UserDAO {
             save();
         }
     }
+
+    @Override
+    public double getTotalBasketCost(User user) throws IOException{
+        return user.getTotalCost();
+    }
 }

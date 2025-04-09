@@ -2,8 +2,6 @@ package com.ufund.api.ufundapi.persistence;
 
 import java.io.IOException;
 
-import org.springframework.boot.autoconfigure.couchbase.CouchbaseProperties.Io;
-
 import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.model.User;
 
@@ -78,4 +76,13 @@ public interface UserDAO {
      * @throws IOException if an error occurs during saving
      */
     void checkoutBasket(User user) throws IOException;
+
+    /**
+     * Calculates and returns the total cost of all items in the specified user's basket.
+     *
+     * @param username the username of the user whose basket total is being calculated
+     * @return the total cost of the basket, or 0.0 if the user is not found
+     * @throws IOException if an error occurs during data access
+     */
+    double getTotalBasketCost(User user) throws IOException;
 }

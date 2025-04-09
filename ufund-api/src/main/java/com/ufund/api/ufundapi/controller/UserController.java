@@ -252,4 +252,25 @@ public ResponseEntity<Need> removeFromBasket(@PathVariable String name, @PathVar
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
+    /**
+     * GET endpoint to retrieve the total cost of all items in a user's basket.
+     *
+     * @param username the username of the user
+     * @return the total basket cost and HTTP status
+     */
+    @GetMapping("/{username}/basket/total")
+    public ResponseEntity<Double> getBasketTotal(@PathVariable String username) {
+        LOG.info("GET /users/" + username + "/basket/total");
+        try {
+            User user = userDao.searchUsers(username)[0];
+            double total = userDao.getTotalBasketCost(user);
+            return new ResponseEntity<>(total, HttpStatus.OK);
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, "Error calculating basket total", e);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+
 }
