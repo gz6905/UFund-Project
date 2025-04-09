@@ -142,11 +142,12 @@ public class UserController {
                     int oldQuantity = basket[i].getQuantity();
                     basket[i].setQuantity(oldQuantity + quantity);
                     flag = false;
+                    userDao.updateUser(user);
                     return new ResponseEntity<>(basket[i], HttpStatus.OK);
                 }
             }
              
-            if(flag){
+            if (flag) {
                 Need selectedNeed = new Need(need.getName(), need.getCost(), need.getId(), quantity, need.getType());
                 user.addNeed(selectedNeed);
                 userDao.updateUser(user);
@@ -199,7 +200,7 @@ public ResponseEntity<Need> removeFromBasket(@PathVariable String name, @PathVar
         User user = userDao.searchUsers(name)[0];
         Need need = needDao.getNeed(id);
 
-        Need removedNeed = user.removeNeed(need);
+        Need removedNeed = userDao.removeFromBasket(user, need);
         
         if (removedNeed != null) {
 
@@ -251,4 +252,28 @@ public ResponseEntity<Need> removeFromBasket(@PathVariable String name, @PathVar
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
+    /**
+     * GET endpoint to retrieve the total cost of all items in a user's basket.
+     *
+     * @param username the username of the user
+     * @return the total basket cost and HTTP status
+     */
+    @GetMapping("/{username}/basket/total")
+    public ResponseEntity<Double> getBasketTotal(@PathVariable String username) {
+        LOG.info("GET /users/" + username + "/basket/total");
+        try {
+            User[] users = userDao.searchUsers(username);
+            if (users.length == 0) {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+            User user = users[0];
+            double total = userDao.getTotalBasketCost(user);
+            return new ResponseEntity<>(total, HttpStatus.OK);
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, "Error calculating basket total", e);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
 }

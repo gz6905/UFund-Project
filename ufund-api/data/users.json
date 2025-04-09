@@ -2,18 +2,21 @@
   "username" : "admin",
   "password" : "adminpassword",
   "role" : "ADMIN",
+  "totalCost" : 0.0,
   "basketSize" : 0,
   "basket" : [ ]
 }, {
   "username" : "dummy",
   "password" : "dummypass",
   "role" : "USER",
+  "totalCost" : 0.0,
   "basketSize" : 0,
   "basket" : [ ]
 }, {
   "username" : "user1",
   "password" : "userpass",
   "role" : "USER",
+  "totalCost" : 0.0,
   "basketSize" : 0,
   "basket" : [ ]
 } ]

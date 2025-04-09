@@ -1,5 +1,7 @@
 package com.ufund.api.ufundapi.model;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -147,5 +149,21 @@ public class User {
     @Override
     public String toString() {
         return String.format(STRING_FORMAT, username, role);
+    }
+
+
+    /**
+     * Calculates and returns the total cost of all items in the basket.
+     * The cost is determined by multiplying each item's price by its quantity.
+     *
+     * @return the total cost of all items in the basket
+     */
+    public double getTotalCost() {
+        double total = 0;
+        for (Need need : this.basket) {
+            total += need.getCost() * need.getQuantity();
+        }
+        BigDecimal roundedTotal = new BigDecimal(total).setScale(2, RoundingMode.HALF_UP);
+        return roundedTotal.doubleValue();
     }
 }

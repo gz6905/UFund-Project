@@ -21,6 +21,7 @@ export class BasketComponent {
     filteredNeeds: Need[] = [];
 	@Input() user?: User;
 	selectedQuantities: { [key: number]: number } = {};
+	totalCost: number = 0;
 
 	constructor(private needService: NeedsService, private bundleService: BundlesService, private userService: UserService, 
 		private route: ActivatedRoute, private location: Location, private router: Router, private cdr: ChangeDetectorRef) {}
@@ -61,7 +62,10 @@ export class BasketComponent {
 
 	getUser() {
 		const username = String(this.route.snapshot.paramMap.get('username'));
-		this.userService.getUser(username).subscribe(user => this.user = user);
+		this.userService.getUser(username).subscribe(user => {
+			this.user = user
+			this.getBasketTotal();
+		});
 	}
 
 	getNeeds() {
@@ -93,11 +97,13 @@ export class BasketComponent {
 		(response) => {
 			console.log('Item added to basket:', response);
 			const updatedNeed = { ...selectedNeed, quantity: selectedNeed.quantity - quantity };
+			selectedNeed.quantity -= quantity;
 			this.filteredNeeds = this.filteredNeeds.map(need =>
 				need.id === id ? updatedNeed : need
 			);
 			this.getUser();
 			this.getNeeds();
+			this.getBasketTotal();
 		},
 		(error) => {
 			console.error('Error adding item to basket:', error);
@@ -116,6 +122,7 @@ export class BasketComponent {
                 if (removedNeed) {
                     removedNeed.quantity += need.quantity;
                 }
+				this.getBasketTotal();
             },
             (error) => {
                 console.error('Error removing item from basket:', error);
@@ -130,7 +137,21 @@ export class BasketComponent {
                 this.user!.basket = [];
                 this.getUser();
 			    this.getNeeds();
+				this.totalCost = 0;
 		});
+	}
+
+	getBasketTotal() {
+		if (this.user?.username) {
+			this.userService.getBasketTotal(this.user.username).subscribe(
+				(response) => {
+					this.totalCost = response;
+				},
+				(error) => {
+					console.error('Error fetching basket total:', error);
+				}
+			);
+		}
 	}
 
 	logout() {
