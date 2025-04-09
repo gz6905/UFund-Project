@@ -31,7 +31,11 @@ export class BasketComponent {
 	}
 
 	getBundles(){
-		this.bundleService.getBundles().subscribe(bundles => this.bundles = bundles);
+		this.bundleService.getBundles().subscribe(bundles => {
+			for(let i = 0; i < bundles.length; i++){
+			  this.bundleService.findTotal(bundles[i]);
+			}
+			this.bundles = bundles});
 	}
 
 	addBundle(bundle: Bundle){

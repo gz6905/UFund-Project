@@ -65,42 +65,71 @@ button {
 .bundle-section {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 10px;
+    gap: 20px; /* Spacing between bundle cards */
 }
 
 .bundle-card {
-    background-color: #ffffff;
-    border: 2px solid #ccc;
-    border-radius: 10px;
+    width: 100%;
+    max-width: 400px; /* Adjust width of each card */
+    background-color: #fff;
     padding: 15px;
-    width: 250px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .bundle-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    font-weight: bold;
+    margin-bottom: 15px;
 }
 
 .bundle-name {
-    font-weight: bold;
-    font-size: 20px;
+    font-size: 25px;
 }
 
-.bundle-buttons button {
-    margin-left: 5px;
+.bundle-buttons {
+    display: flex;
+    gap: 10px;
 }
 
 .bundle-needs {
-    list-style: none;
-    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Space between each need */
+    padding-left: 0;
     margin: 0;
+    list-style-type: none;
+}
+
+.bundle-needs li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    background-color: #f9f9f9;
+    padding: 8px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.bundle-needs li:hover {
+    background-color: #f1f1f1;
+}
+
+.bundle-buttons button {
+    padding: 6px 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
     font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.bundle-buttons button:hover {
+    background-color: #0056b3;
 }
 
 /****************** New Bundle ******************/

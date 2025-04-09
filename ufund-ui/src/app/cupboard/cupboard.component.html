@@ -27,7 +27,7 @@
 <div class="bundle-section">
     <div class="bundle-card" *ngFor="let bundle of bundles">
         <div class="bundle-header">
-            <span class="bundle-name">{{bundle.name}}</span>
+            <span class="bundle-name">{{bundle.name}}: ${{bundle.cost}} </span>
             <div class="bundle-buttons">
                 <button type="button" (click)="editBundle(bundle)">Edit</button>
                 <button type="button" (click)="deleteBundle(bundle)">Delete</button>
@@ -36,11 +36,12 @@
 
         <ul class="bundle-needs">
             <li *ngFor="let need of bundle.needs">
-                {{need.name}} - Quantity: {{need.quantity}}, Cost: ${{need.cost}}
+                <span>{{need.name}}, {{need.quantity}}, ${{need.cost}}, {{need.type}}</span>
             </li>
         </ul>
     </div>
 </div>
+
 
 <h1>New Bundle</h1>
 <form>

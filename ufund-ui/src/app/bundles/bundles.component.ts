@@ -25,7 +25,7 @@ export class BundlesComponent {
 
   getBundle(){
     const name = this.route.snapshot.paramMap.get('name')
-    this.bundleService.getBundle(String(name)).subscribe(bundle => this.bundle = bundle)
+    this.bundleService.getBundle(String(name)).subscribe(bundle => {this.bundle = bundle, this.bundle.cost = this.bundleService.findTotal(bundle)})
   }
 
   getNeeds(){
@@ -36,12 +36,13 @@ export class BundlesComponent {
     console.log(String(this.bundle?.name));
     this.bundleService.addNeed(String(this.bundle?.name), need, quantity).subscribe(need => {
       for(let i = 0; i < Number(this.bundle?.needs.length); i++){
-        if(this.bundle?.needs[i].name === need.name){
+        if(this.bundle?.needs[i].name === need.name && quantity > 0){
           this.bundle.needs[i] = need;
           return;
         }
       }
       this.bundle?.needs.push(need);
+      this.bundleService.findTotal(this.bundle as Bundle)
     });
   }
 

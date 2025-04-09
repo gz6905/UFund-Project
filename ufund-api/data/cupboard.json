@@ -2,19 +2,19 @@
   "name" : "Food",
   "cost" : 5.0,
   "id" : 1,
-  "quantity" : 16,
+  "quantity" : 1,
   "type" : "Essentials"
 }, {
   "name" : "Water",
   "cost" : 2.0,
   "id" : 2,
-  "quantity" : 176,
+  "quantity" : 182,
   "type" : "Essentials"
 }, {
   "name" : "Bricks",
   "cost" : 20.0,
   "id" : 3,
-  "quantity" : 90,
+  "quantity" : 66,
   "type" : "Building"
 }, {
   "name" : "Rice",
@@ -26,7 +26,7 @@
   "name" : "Beans",
   "cost" : 3.5,
   "id" : 5,
-  "quantity" : 113,
+  "quantity" : 83,
   "type" : "Food"
 }, {
   "name" : "Medical Kits",

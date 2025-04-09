@@ -1,48 +1,72 @@
 <body>
-<div class="all">
-<h1 class="title">Purchase Needs</h1>
-<div class="available">
-    <ul>
-        <h1>Available needs</h1>
+    <div class="all">
+        <h1 class="title">Purchase Needs</h1>
+
+        <div class="available">
+            <h1>Available Needs</h1>
             <input #myInput placeholder="Search needs..." (input)="filterNeeds(myInput.value)" default = null/>
-            <li *ngFor="let need of filteredNeeds">
-                <div class="c1">{{ need.name }}</div>
-                <div class="c2">{{ need.quantity }}</div>
-                <div class="c3">available</div>
-                <div class="c4">${{ need.cost }}</div>
-                <div class="c5">{{ need.type }}</div>
-                <input class ="c6" type="number" [(ngModel)]="selectedQuantities[need.id]" [min]="1" [max]="need.quantity" />
-                <button class = "c7" type="button" (click)="addToBasket(need.name, need.id, selectedQuantities[need.id])">Add to basket</button>
-            </li>
-    </ul>
-</div>
-<div class = "bund">
-<ul>
-    <h1>Available bundles</h1>
-    <li *ngFor="let bundle of bundles">
-        <div class = "b1">{{bundle.name}}</div>
-        <button type="button" (click)="addBundle(bundle)">Add to basket</button>
-        <ul>
-            <li *ngFor="let need of bundle.needs">
-                {{need.name}}: {{need.quantity}}
-            </li>
-        </ul>
-    </li>
-</ul>
-</div>
-<div class="basket">
-    <ul>
-	    <h1>{{ user?.username }}'s basket</h1>
-	    <li *ngFor="let need of user?.basket"> <!--; trackBy: trackByFn; let i = index">-->
-            <div class = "i1">{{ need.name }}</div>
-            <div class = "i2">{{ need.quantity }} in cart</div>
-            <div class = "i3">${{ need.cost }} per unit</div>
-		    <button class = "i4" type="button" (click)="removeFromBasket(need)">Remove</button>
-            <!-- double check here that this doesn't remove the most recent need-->
-    	</li>
-	    <button class="checkout" type="button" (click)="checkoutBasket()">Checkout</button>
-    </ul>
-</div>
-<button class = "button1" (click)="logout()">Log out</button>
-</div>
+            <div class="categories">
+                <span>Name</span>
+                <span>Quantity</span>
+                <span>Cost</span>
+                <span>Type</span>
+            </div>
+            <ul class="needs-list">
+                <li *ngFor="let need of filteredNeeds">
+                    <div class="box">
+                        <div class="c1">{{ need.name }}</div>
+                        <div class="c2">{{ need.quantity }}</div>
+                        <div class="c4">${{ need.cost }}</div>
+                        <div class="c5">{{ need.type }}</div>
+                        <input class="c6" type="number" [(ngModel)]="selectedQuantities[need.id]" [min]="1" [max]="need.quantity" />
+                        <button class="c7" type="button" (click)="addToBasket(need.name, need.id, selectedQuantities[need.id])">Add to basket</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="bund">
+            <h1>Available Bundles</h1>
+            <ul>
+                <li *ngFor="let bundle of bundles">
+                    <div class = "b1">{{bundle.name}}, ${{bundle.cost}}</div>
+                    
+                    <div class="needs-container">
+                        <div *ngFor="let need of bundle.needs" class="need-item">
+                            <span>{{ need.name }}: {{ need.quantity }}</span>
+                        </div>
+                    </div>
+        
+                    <button type="button" (click)="addBundle(bundle)">Add to Basket</button>
+                </li>
+            </ul>
+        </div>
+    
+
+        <div class="basket">
+            <h1>{{ user?.username }}'s Basket</h1>
+        
+            <!-- Basket Categories -->
+            <div class="categories">
+                <span>Name</span>
+                <span>Quantity</span>
+                <span>Cost</span>
+            </div>
+        
+            <ul class="needs-list">
+                <li *ngFor="let need of user?.basket">
+                    <div class="box">
+                        <div class="i1">{{ need.name }}</div>
+                        <div class="i2">{{ need.quantity }} in cart</div>
+                        <div class="i3">${{ need.cost }} per unit</div>
+                        <button class="i4" type="button" (click)="removeFromBasket(need)">Remove</button>
+                    </div>
+                </li>
+            </ul>
+        
+            <button class="checkout" type="button" (click)="checkoutBasket()">Checkout</button>
+        </div>
+
+        <button class="button1" (click)="logout()">Log out</button>
+    </div>
 </body>
