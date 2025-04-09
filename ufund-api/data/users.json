@@ -19,4 +19,18 @@
   "totalCost" : 0.0,
   "basketSize" : 0,
   "basket" : [ ]
+}, {
+  "username" : "user4",
+  "password" : "password",
+  "role" : "USER",
+  "totalCost" : 0.0,
+  "basketSize" : 0,
+  "basket" : [ ]
+}, {
+  "username" : "user5",
+  "password" : "userpass",
+  "role" : "USER",
+  "totalCost" : 0.0,
+  "basketSize" : 0,
+  "basket" : [ ]
 } ]

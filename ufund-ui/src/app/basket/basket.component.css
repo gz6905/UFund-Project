@@ -7,6 +7,12 @@ body {
     overflow-x: hidden;
 }
 
+/* Make the container the reference point for absolute positioning */
+.all {
+    position: relative;
+    padding: 20px;
+}
+
 h1 {
     margin-bottom: 10px;
     font-size: 20px;
@@ -32,7 +38,7 @@ h1 {
 /****************** Available Needs ******************/
 .available {
     position: relative;
-    top: 0;
+    margin-top: 90px; /* To clear the title */
     left: 20px;
     max-width: 840px;
     font-weight: bold;
@@ -120,14 +126,16 @@ h1 {
 
 /****************** Basket ******************/
 .basket {
-    position: fixed;
+    position: absolute; /* Changed from fixed */
     top: 90px;
-    right: 400px;
-    max-width: 900px;
+    right: 80px; /* Adjusted for layout within the container */
+    width: 450px;
     font-size: 14px;
     overflow-y: auto;
     padding: 10px;
     border-radius: 8px;
+    background: #fdfdfd;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .basket h1 {
@@ -208,14 +216,12 @@ h1 {
     background-color: #218838;
 }
 
-
 /****************** Bundles ******************/
 .bund {
     position: relative;
-    top: 10px;
+    margin-top: 20px;
     left: 20px;
     max-width: 840px;
-    margin-top: 20px;
 }
 
 .bund ul {

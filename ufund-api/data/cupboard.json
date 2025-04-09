@@ -2,13 +2,13 @@
   "name" : "Food",
   "cost" : 5.0,
   "id" : 1,
-  "quantity" : 199,
+  "quantity" : 139,
   "type" : "Essentials"
 }, {
   "name" : "Water",
   "cost" : 2.0,
   "id" : 2,
-  "quantity" : 199,
+  "quantity" : 149,
   "type" : "Essentials"
 }, {
   "name" : "Bricks",
@@ -20,7 +20,7 @@
   "name" : "Rice",
   "cost" : 4.0,
   "id" : 4,
-  "quantity" : 199,
+  "quantity" : 189,
   "type" : "Food"
 }, {
   "name" : "Beans",
@@ -32,7 +32,7 @@
   "name" : "Medical Kits",
   "cost" : 25.0,
   "id" : 6,
-  "quantity" : 99,
+  "quantity" : 79,
   "type" : "Health"
 }, {
   "name" : "School Supplies",
@@ -40,16 +40,4 @@
   "id" : 8,
   "quantity" : 99,
   "type" : "Education"
-}, {
-  "name" : "Burger",
-  "cost" : 12.0,
-  "id" : 10,
-  "quantity" : 99,
-  "type" : "Food"
-}, {
-  "name" : "Stick",
-  "cost" : 1.0,
-  "id" : 11,
-  "quantity" : 99,
-  "type" : "Test"
 } ]

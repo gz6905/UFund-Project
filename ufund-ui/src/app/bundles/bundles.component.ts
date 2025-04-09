@@ -47,10 +47,19 @@ export class BundlesComponent {
     });
   }
 
-  removeNeed(need: Need){
-    const index: number = Number(this.bundle?.needs.indexOf(need));
-    this.bundleService.removeNeed(String(this.bundle?.name), need).subscribe(() => this.bundle?.needs.splice(index, 1))
-    this.bundleService.findTotal(this.bundle as Bundle)
+  removeNeed(need: Need) {
+    // Ensure bundle exists before proceeding
+    if (!this.bundle) return;
+
+    const index: number = this.bundle.needs.indexOf(need);
+    if (index === -1) return;
+
+    this.bundleService.removeNeed(String(this.bundle.name), need)
+      .subscribe(() => {
+        this.bundle!.needs.splice(index, 1);
+        // Update the total cost after removal
+        this.bundle!.cost = this.bundleService.findTotal(this.bundle!);
+      });
   }
 
   logout(){

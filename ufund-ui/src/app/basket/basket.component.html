@@ -29,7 +29,7 @@
             <h1>Available Bundles</h1>
             <ul>
                 <li *ngFor="let bundle of bundles">
-                    <div class = "b1">{{bundle.name}}, ${{bundle.cost}}</div>
+                    <div class="b1">{{bundle.name}}, ${{bundle.cost}}</div>
                     
                     <div class="needs-container">
                         <div *ngFor="let need of bundle.needs" class="need-item">
@@ -42,7 +42,6 @@
             </ul>
         </div>
     
-
         <div class="basket">
             <h1>{{ user?.username }}'s Basket</h1>
             <div class="total-cost">
