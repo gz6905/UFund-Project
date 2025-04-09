@@ -25,7 +25,7 @@ export class BundlesComponent {
 
   getBundle(){
     const name = this.route.snapshot.paramMap.get('name')
-    this.bundleService.getBundle(String(name)).subscribe(bundle => this.bundle = bundle)
+    this.bundleService.getBundle(String(name)).subscribe(bundle => {this.bundle = bundle, this.bundle.cost = this.bundleService.findTotal(bundle)})
   }
 
   getNeeds(){
@@ -36,18 +36,30 @@ export class BundlesComponent {
     console.log(String(this.bundle?.name));
     this.bundleService.addNeed(String(this.bundle?.name), need, quantity).subscribe(need => {
       for(let i = 0; i < Number(this.bundle?.needs.length); i++){
-        if(this.bundle?.needs[i].name === need.name){
+        if(this.bundle?.needs[i].name === need.name && quantity > 0){
           this.bundle.needs[i] = need;
+          this.bundleService.findTotal(this.bundle as Bundle)
           return;
         }
       }
       this.bundle?.needs.push(need);
+      this.bundleService.findTotal(this.bundle as Bundle)
     });
   }
 
-  removeNeed(need: Need){
-    const index: number = Number(this.bundle?.needs.indexOf(need));
-    this.bundleService.removeNeed(String(this.bundle?.name), need).subscribe(() => this.bundle?.needs.splice(index, 1))
+  removeNeed(need: Need) {
+    // Ensure bundle exists before proceeding
+    if (!this.bundle) return;
+
+    const index: number = this.bundle.needs.indexOf(need);
+    if (index === -1) return;
+
+    this.bundleService.removeNeed(String(this.bundle.name), need)
+      .subscribe(() => {
+        this.bundle!.needs.splice(index, 1);
+        // Update the total cost after removal
+        this.bundle!.cost = this.bundleService.findTotal(this.bundle!);
+      });
   }
 
   logout(){

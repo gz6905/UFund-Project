@@ -39,4 +39,13 @@ export class BundlesService {
   deleteBundle(name: string): Observable<Bundle>{
     return this.http.delete<Bundle>(`${this.bundlesURL}/${name}`)
   }
+
+  findTotal(bundle: Bundle): number{
+    var sum = 0;
+    for(let i = 0; i < bundle.needs.length; i++){
+      sum += bundle.needs[i].cost * bundle.needs[i].quantity;
+    }
+    bundle.cost = sum;
+    return sum;
+  }
 }

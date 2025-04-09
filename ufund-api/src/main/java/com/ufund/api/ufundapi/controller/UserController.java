@@ -134,7 +134,7 @@ public class UserController {
     
             need.setQuantity(need.getQuantity() - quantity);
             needDao.updateNeed(need);
-
+    
             boolean flag = true;
             Need[] basket = user.getBasket();
             for(int i = 0; i < basket.length; i++){
@@ -146,16 +146,15 @@ public class UserController {
                     return new ResponseEntity<>(basket[i], HttpStatus.OK);
                 }
             }
-            
-            if(flag){
+             
+            if (flag) {
                 Need selectedNeed = new Need(need.getName(), need.getCost(), need.getId(), quantity, need.getType());
                 user.addNeed(selectedNeed);
                 userDao.updateUser(user);
                 return new ResponseEntity<>(selectedNeed, HttpStatus.OK);
             }
-
+ 
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-    
         } catch (Exception e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
@@ -268,7 +267,6 @@ public ResponseEntity<Need> removeFromBasket(@PathVariable String name, @PathVar
             if (users.length == 0) {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
-
             User user = users[0];
             double total = userDao.getTotalBasketCost(user);
             return new ResponseEntity<>(total, HttpStatus.OK);
@@ -277,6 +275,5 @@ public ResponseEntity<Need> removeFromBasket(@PathVariable String name, @PathVar
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
-
 
 }

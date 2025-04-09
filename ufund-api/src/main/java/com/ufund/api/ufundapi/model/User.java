@@ -152,6 +152,7 @@ public class User {
         return String.format(STRING_FORMAT, username, role);
     }
 
+
     /**
      * Calculates and returns the total cost of all items in the basket.
      * The cost is determined by multiplying each item's price by its quantity.

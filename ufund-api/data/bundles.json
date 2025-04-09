@@ -1,22 +1,31 @@
 [ {
-  "name" : "hello",
+  "name" : "Essentials",
   "needs" : [ {
     "name" : "Food",
     "cost" : 5.0,
     "id" : 1,
-    "quantity" : 3,
+    "quantity" : 15,
     "type" : "Essentials"
   }, {
-    "name" : "Beans",
-    "cost" : 3.5,
-    "id" : 5,
-    "quantity" : 5,
-    "type" : "Food"
+    "name" : "Water",
+    "cost" : 2.0,
+    "id" : 2,
+    "quantity" : 20,
+    "type" : "Essentials"
+  } ]
+}, {
+  "name" : "School",
+  "needs" : [ {
+    "name" : "Medical Kits",
+    "cost" : 25.0,
+    "id" : 6,
+    "quantity" : 10,
+    "type" : "Health"
   }, {
-    "name" : "Bricks",
-    "cost" : 20.0,
-    "id" : 3,
-    "quantity" : 1,
-    "type" : "Building"
+    "name" : "Food",
+    "cost" : 5.0,
+    "id" : 1,
+    "quantity" : 20,
+    "type" : "Essentials"
   } ]
 } ]

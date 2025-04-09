@@ -23,7 +23,8 @@ export class BasketComponent {
 	selectedQuantities: { [key: number]: number } = {};
 	totalCost: number = 0;
 
-	constructor(private needService: NeedsService, private bundleService: BundlesService, private userService: UserService, private route: ActivatedRoute, private location: Location, private router: Router, private cdr: ChangeDetectorRef) {}
+	constructor(private needService: NeedsService, private bundleService: BundlesService, private userService: UserService, 
+		private route: ActivatedRoute, private location: Location, private router: Router, private cdr: ChangeDetectorRef) {}
 
 	ngOnInit(): void {
 		this.getUser();
@@ -34,7 +35,11 @@ export class BasketComponent {
 	}
 
 	getBundles(){
-		this.bundleService.getBundles().subscribe(bundles => this.bundles = bundles);
+		this.bundleService.getBundles().subscribe(bundles => {
+			for(let i = 0; i < bundles.length; i++){
+			  this.bundleService.findTotal(bundles[i]);
+			}
+			this.bundles = bundles});
 	}
 
 	addBundle(bundle: Bundle){
@@ -59,10 +64,9 @@ export class BasketComponent {
 	getUser() {
 		const username = String(this.route.snapshot.paramMap.get('username'));
 		this.userService.getUser(username).subscribe(user => {
-			this.user = user;
+			this.user = user
 			this.getBasketTotal();
 		});
-		
 	}
 
 	getNeeds() {
@@ -70,11 +74,6 @@ export class BasketComponent {
 	}
 
   	addToBasket(name: string, id: number, quantity: number) {
-        // If (in basket) {
-        //  updateBasketQuantity
-        //}
-        // NOTE - A NEW LIST SHOULD WORK TO UPDATE ANGULAR 
-        // - (cuz issue with remove from basket and new/old list)
     	const selectedNeed = this.needs.find(n => n.id === id);
   
 		if (!selectedNeed) {
@@ -94,15 +93,15 @@ export class BasketComponent {
 		}
 	
 		console.log('Selected quantity:', quantity);  // error checking
-    
+
 		this.userService.addToBasket(username, id, quantity).subscribe(
 		(response) => {
 			console.log('Item added to basket:', response);
 			const updatedNeed = { ...selectedNeed, quantity: selectedNeed.quantity - quantity };
-                        selectedNeed.quantity -= quantity;
-            this.filteredNeeds = this.filteredNeeds.map(need =>
-                need.id === id ? updatedNeed : need
-            );
+			selectedNeed.quantity -= quantity;
+			this.filteredNeeds = this.filteredNeeds.map(need =>
+				need.id === id ? updatedNeed : need
+			);
 			this.getUser();
 			this.getNeeds();
 			this.getBasketTotal();
@@ -110,11 +109,10 @@ export class BasketComponent {
 		(error) => {
 			console.error('Error adding item to basket:', error);
 		});
-    //}
 	}
 
     trackByFn(index: number, item: any): any {
-        return item.id; // Use a unique identifier like 'id'
+        return item.id;
     }
 
 	removeFromBasket(need: Need) {
@@ -142,6 +140,19 @@ export class BasketComponent {
 			    this.getNeeds();
 				this.totalCost = 0;
 		});
+	}
+
+	getBasketTotal() {
+		if (this.user?.username) {
+			this.userService.getBasketTotal(this.user.username).subscribe(
+				(response) => {
+					this.totalCost = response;
+				},
+				(error) => {
+					console.error('Error fetching basket total:', error);
+				}
+			);
+		}
 	}
 
 	logout() {

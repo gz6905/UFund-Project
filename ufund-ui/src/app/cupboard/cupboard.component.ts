@@ -29,7 +29,11 @@ export class CupboardComponent {
   }
 
   getBundles(){
-    this.bundleService.getBundles().subscribe(bundles => this.bundles = bundles);
+    this.bundleService.getBundles().subscribe(bundles => {
+      for(let i = 0; i < bundles.length; i++){
+        this.bundleService.findTotal(bundles[i]);
+      }
+      this.bundles = bundles});
   }
 
   add(name: string, cost: number, quantity: number, type: string){
