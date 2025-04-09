@@ -1,5 +1,7 @@
 package com.ufund.api.ufundapi.model;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -161,6 +163,7 @@ public class User {
         for (Need need : this.basket) {
             total += need.getCost() * need.getQuantity();
         }
-        return total;
+        BigDecimal roundedTotal = new BigDecimal(total).setScale(2, RoundingMode.HALF_UP);
+        return roundedTotal.doubleValue();
     }
 }

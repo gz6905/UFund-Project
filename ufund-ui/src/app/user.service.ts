@@ -35,4 +35,9 @@ export class UserService {
   checkoutBasket(name: string): Observable<User>{
     return this.http.delete<User>(`${this.userUrl}/${name}/checkout`);
   }
+
+  getBasketTotal(username: string): Observable<number> {
+    return this.http.get<number>(`${this.userUrl}/${username}/basket/total`);
+  }
+
 }

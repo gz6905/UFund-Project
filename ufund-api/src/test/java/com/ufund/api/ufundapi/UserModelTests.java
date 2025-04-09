@@ -127,4 +127,22 @@ public class UserModelTests {
         String expectedString = "User [username=user1, role=USER]";
         assertEquals(expectedString, user.toString());
     }
+
+    // Test getTotalCost()
+    @Test
+    void testGetTotalCost() {
+        Need blanket = new Need("Blanket", 15.99f, 1, 10, "Clothing");
+        Need pillow = new Need("Pillow", 5.99f, 1, 5, "Clothing");
+
+        user.addNeed(blanket);
+        user.addNeed(pillow);
+
+        // Calculate the expected total cost: (15.99 * 10) + (5.99 * 5)
+        float expectedTotalCost = (15.99f * 10) + (5.99f * 5);
+        // Round it to 2 decimal places
+        expectedTotalCost = Math.round(expectedTotalCost * 100.0f) / 100.0f;
+
+        assertEquals(expectedTotalCost, user.getTotalCost());
+    }
+
 }

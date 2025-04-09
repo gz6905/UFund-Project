@@ -142,6 +142,7 @@ public class UserController {
                     int oldQuantity = basket[i].getQuantity();
                     basket[i].setQuantity(oldQuantity + quantity);
                     flag = false;
+                    userDao.updateUser(user);
                     return new ResponseEntity<>(basket[i], HttpStatus.OK);
                 }
             }

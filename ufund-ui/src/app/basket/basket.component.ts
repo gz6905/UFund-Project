@@ -7,6 +7,7 @@ import { NeedsService } from '../needs.service';
 import { Location } from '@angular/common';
 import { Bundle } from '../bundle';
 import { BundlesService } from '../bundles.service';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
 	selector: 'app-basket',
@@ -20,14 +21,16 @@ export class BasketComponent {
     filteredNeeds: Need[] = [];
 	@Input() user?: User;
 	selectedQuantities: { [key: number]: number } = {};
+	totalCost: number = 0;
 
-	constructor(private needService: NeedsService, private bundleService: BundlesService, private userService: UserService, private route: ActivatedRoute, private location: Location, private router: Router) {}
+	constructor(private needService: NeedsService, private bundleService: BundlesService, private userService: UserService, private route: ActivatedRoute, private location: Location, private router: Router, private cdr: ChangeDetectorRef) {}
 
 	ngOnInit(): void {
-		this.getNeeds();
 		this.getUser();
+		this.getNeeds();
     	this.filterNeeds("");
 		this.getBundles();
+
 	}
 
 	getBundles(){
@@ -55,7 +58,11 @@ export class BasketComponent {
 
 	getUser() {
 		const username = String(this.route.snapshot.paramMap.get('username'));
-		this.userService.getUser(username).subscribe(user => this.user = user);
+		this.userService.getUser(username).subscribe(user => {
+			this.user = user;
+			this.getBasketTotal();
+		});
+		
 	}
 
 	getNeeds() {
@@ -87,19 +94,18 @@ export class BasketComponent {
 		}
 	
 		console.log('Selected quantity:', quantity);  // error checking
-        //if (this.user?.basket.filter(n => n.id === id).length != 0) {
-        //    var t = this.user?.basket.filter(n => n.id === id);
-        //    if (t != undefined) {
-        //        var g = t[0];
-        //        g.quantity += quantity;
-        //    }
-        //} else {
+    
 		this.userService.addToBasket(username, id, quantity).subscribe(
 		(response) => {
 			console.log('Item added to basket:', response);
-			selectedNeed.quantity -= quantity;
+			const updatedNeed = { ...selectedNeed, quantity: selectedNeed.quantity - quantity };
+                        selectedNeed.quantity -= quantity;
+            this.filteredNeeds = this.filteredNeeds.map(need =>
+                need.id === id ? updatedNeed : need
+            );
 			this.getUser();
 			this.getNeeds();
+			this.getBasketTotal();
 		},
 		(error) => {
 			console.error('Error adding item to basket:', error);
@@ -115,26 +121,16 @@ export class BasketComponent {
         this.userService.removeFromBasket(String(this.user?.username), need.id).subscribe(
             (response) => {
                 this.getUser();
-                const removedNeed = this.needs.find(n => n.id === need.id);
+                const removedNeed = this.filteredNeeds.find(n => n.id === need.id);
                 if (removedNeed) {
                     removedNeed.quantity += need.quantity;
                 }
+				this.getBasketTotal();
             },
             (error) => {
                 console.error('Error removing item from basket:', error);
             }
         );
-
-        /// NOW THERE IS AN ISSUE WITH MULTIPLE OF THE SAME ITEM
-		/**this.userService.removeFromBasket(String(this.user?.username), need.id).subscribe(() => {
-            this.user!.basket = this.user!.basket.filter(n => n.id !== need.id && need.quantity !== need.quantity);
-            const removedNeed = this.needs.find(n => n.id === need.id && n.quantity === need.quantity);
-            if (removedNeed) {
-              removedNeed.quantity += 1;
-            }
-            this.getNeeds();
-          });
-          this.getUser();*/
 	}
 
 	checkoutBasket() {
@@ -144,10 +140,24 @@ export class BasketComponent {
                 this.user!.basket = [];
                 this.getUser();
 			    this.getNeeds();
+				this.totalCost = 0;
 		});
 	}
 
 	logout() {
 		this.router.navigate([""]);
+	}
+
+	getBasketTotal() {
+		if (this.user?.username) {
+			this.userService.getBasketTotal(this.user.username).subscribe(
+				(response) => {
+					this.totalCost = response;
+				},
+				(error) => {
+					console.error('Error fetching basket total:', error);
+				}
+			);
+		}
 	}
 }

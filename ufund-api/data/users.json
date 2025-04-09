@@ -2,12 +2,14 @@
   "username" : "admin",
   "password" : "adminpassword",
   "role" : "ADMIN",
+  "totalCost" : 0.0,
   "basketSize" : 0,
   "basket" : [ ]
 }, {
   "username" : "dummy",
   "password" : "dummypass",
   "role" : "USER",
+  "totalCost" : 112.5,
   "basketSize" : 3,
   "basket" : [ {
     "name" : "Beans",
@@ -32,12 +34,7 @@
   "username" : "user1",
   "password" : "userpass",
   "role" : "USER",
-  "basketSize" : 1,
-  "basket" : [ {
-    "name" : "Bricks",
-    "cost" : 20.0,
-    "id" : 3,
-    "quantity" : 10,
-    "type" : "Building"
-  } ]
+  "totalCost" : 0.0,
+  "basketSize" : 0,
+  "basket" : [ ]
 } ]

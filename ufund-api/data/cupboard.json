@@ -8,7 +8,7 @@
   "name" : "Bricks",
   "cost" : 20.0,
   "id" : 3,
-  "quantity" : 580,
+  "quantity" : 550,
   "type" : "Building"
 }, {
   "name" : "Rice",

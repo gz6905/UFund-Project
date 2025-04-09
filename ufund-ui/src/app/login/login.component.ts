@@ -40,6 +40,7 @@ export class LoginComponent {
 				next: (user) => {
 					console.log('Login successful', user);
 					if (user) {
+						this.userService.getBasketTotal(user.username).subscribe();
 						if (user.role === 'ADMIN') {
 							this.router.navigate(['/admin']);
 						} else if (user.role === 'USER') {
