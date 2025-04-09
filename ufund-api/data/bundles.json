@@ -16,15 +16,15 @@
 }, {
   "name" : "School",
   "needs" : [ {
-    "name" : "Medical Kits",
-    "cost" : 25.0,
-    "id" : 6,
-    "quantity" : 10,
-    "type" : "Health"
-  }, {
     "name" : "Food",
     "cost" : 5.0,
     "id" : 1,
+    "quantity" : 40,
+    "type" : "Essentials"
+  }, {
+    "name" : "Water",
+    "cost" : 2.0,
+    "id" : 2,
     "quantity" : 20,
     "type" : "Essentials"
   } ]
