@@ -3,6 +3,8 @@ package com.ufund.api.ufundapi;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.TreeMap;
@@ -165,4 +167,33 @@ public class UserFileDAOTests {
         User[] result = userFileDAO.getUsers();
         assertEquals(2, result.length);
     }
+
+    @Test
+void testGetTotalBasketCost() throws IOException {
+    // Create test user and add needs
+    User user = createTestUser("user1", "USER");
+    Need blanket = new Need("Blanket", 15.99f, 1, 10, "Clothing");
+    Need pillow = new Need("Pillow", 5.99f, 1, 5, "Clothing");
+
+    // Add needs to user's basket
+    user.addNeed(blanket);
+    user.addNeed(pillow);
+    
+    // Add user to users map (this is essential for the method to work correctly)
+    users.put(user.getUsername().toLowerCase(), user);
+
+    // Call the method and check the result
+    double totalCost = userFileDAO.getTotalBasketCost(user);
+    
+    // Calculate the expected total cost
+    double expectedTotalCost = (15.99f * 10) + (5.99f * 5);
+    
+    // Round to two decimal places for comparison
+    BigDecimal roundedTotalCost = new BigDecimal(expectedTotalCost).setScale(2, RoundingMode.HALF_UP);
+    double roundedTotalCostDouble = roundedTotalCost.doubleValue();
+    
+    // Assert that the total basket cost is the same as the expected cost
+    assertEquals(roundedTotalCostDouble, totalCost, 0.01);
+}
+
 }

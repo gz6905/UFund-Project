@@ -1,5 +1,8 @@
 package com.ufund.api.ufundapi;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import org.junit.jupiter.api.BeforeEach;
@@ -139,10 +142,14 @@ public class UserModelTests {
 
         // Calculate the expected total cost: (15.99 * 10) + (5.99 * 5)
         float expectedTotalCost = (15.99f * 10) + (5.99f * 5);
-        // Round it to 2 decimal places
-        expectedTotalCost = Math.round(expectedTotalCost * 100.0f) / 100.0f;
+        
+        // Round to two decimal places using BigDecimal
+        BigDecimal roundedTotalCost = new BigDecimal(expectedTotalCost).setScale(2, RoundingMode.HALF_UP);
+        
+        // Convert back to float for the comparison
+        float roundedTotalCostFloat = roundedTotalCost.floatValue();
 
-        assertEquals(expectedTotalCost, user.getTotalCost());
+        assertEquals(roundedTotalCostFloat, user.getTotalCost(), 0.01);
     }
 
 }

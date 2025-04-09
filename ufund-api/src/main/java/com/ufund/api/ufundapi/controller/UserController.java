@@ -264,7 +264,12 @@ public ResponseEntity<Need> removeFromBasket(@PathVariable String name, @PathVar
     public ResponseEntity<Double> getBasketTotal(@PathVariable String username) {
         LOG.info("GET /users/" + username + "/basket/total");
         try {
-            User user = userDao.searchUsers(username)[0];
+            User[] users = userDao.searchUsers(username);
+            if (users.length == 0) {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+
+            User user = users[0];
             double total = userDao.getTotalBasketCost(user);
             return new ResponseEntity<>(total, HttpStatus.OK);
         } catch (IOException e) {

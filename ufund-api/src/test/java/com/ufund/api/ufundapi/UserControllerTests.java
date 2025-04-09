@@ -3,6 +3,7 @@ package com.ufund.api.ufundapi;
 import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.doThrow;
@@ -471,5 +472,50 @@ public class UserControllerTests {
         ResponseEntity<User[]> response = userController.getUsers();
 
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
+    
+    @Test
+    void testGetBasketTotal_Success() throws IOException {
+        // Mock user and basket items
+        User user = new User("user1", "password", "USER");
+        when(userDAO.searchUsers("user1")).thenReturn(new User[] { user });
+        when(userDAO.getTotalBasketCost(user)).thenReturn(100.50);
+
+        // Call the controller method
+        ResponseEntity<Double> response = userController.getBasketTotal("user1");
+
+        // Validate the response
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(100.50, response.getBody()); // Verify that the total cost is correct
+    }
+
+    @Test
+    void testGetBasketTotal_UserNotFound() throws IOException {
+        // Simulate user not found by returning an empty array
+        when(userDAO.searchUsers("user1")).thenReturn(new User[0]);
+
+        // Call the controller method
+        ResponseEntity<Double> response = userController.getBasketTotal("user1");
+
+        // Validate that the response status is NOT_FOUND if no user is found
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+        
+        // Optionally, ensure that the response body is null or appropriate in case of an empty user list
+        assertNull(response.getBody());  // Verify that no body is returned
+    }
+
+
+    @Test
+    void testGetBasketTotal_InternalServerError() throws IOException {
+        // Mock user and simulate an error during total cost calculation
+        User user = new User("user1", "password", "USER");
+        when(userDAO.searchUsers("user1")).thenReturn(new User[] { user });
+        when(userDAO.getTotalBasketCost(user)).thenThrow(new IOException("Database error"));
+
+        // Call the controller method
+        ResponseEntity<Double> response = userController.getBasketTotal("user1");
+
+        // Validate the response
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode()); // Expected 500
     }
 }
