@@ -38,6 +38,7 @@ export class BundlesComponent {
       for(let i = 0; i < Number(this.bundle?.needs.length); i++){
         if(this.bundle?.needs[i].name === need.name && quantity > 0){
           this.bundle.needs[i] = need;
+          this.bundleService.findTotal(this.bundle as Bundle)
           return;
         }
       }
