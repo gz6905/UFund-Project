@@ -172,12 +172,31 @@ The Open/Closed Principle is reflected in my code through the NeedDAO interface.
 > _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
 
 ## Static Code Analysis/Future Design Improvements
-> _**[Sprint 4]** With the results from the Static Code Analysis exercise, 
-> **Identify 3-4** areas within your code that have been flagged by the Static Code 
-> Analysis Tool (SonarQube) and provide your analysis and recommendations.  
-> Include any relevant screenshot(s) with each area._
+src/.../ufundapi/CupboardModelTests.java
+“Add at least one assertion to this test case.”
 
-> _**[Sprint 4]** Discuss **future** refactoring and other design improvements your team would explore if the team had additional time._
+In line 86 of CupboardModelTests.java, the testPrintNeeds() function doesn’t properly test the printNeeds() because it doesn’t have an assertion to compare the output to what it should be. The function being tested is being called but not checked if it matches an expected output.
+
+![First Static Code Analysis](Static%20Code%201.png)
+
+This isn’t too much of an issue as stated by the comment, but it was labeled as our only issue of “Blocker” severity, but we can easily implement this in the future to take care of the issue. We could also redirect the System.out (to a PrintStream or something) so the assertion can compare the output strings properly.
+
+
+
+src/main/java/com/ufund/api/ufundapi/controller/UserController.java
+“Change this condition so that it does not always evaluate to "true””
+
+In line 86 of UserController.java, there is a fatal typo. Rather than checking if the basket is equivalent to true, we unintentionally set the basket to true (due to using “=” instead of “==”)
+![Second Static Code Analysis](Static%20Code%202.png)
+This issue is quite drastic, as if an element does not exist, rather than returning HttpStatus.NOT_FOUND, it searches the system for a basket that does not exist, which will cause errors. To fix this, we would simply correct the typo. 
+
+
+“Unexpected empty source”
+src/test/java/com/ufund/api/ufundapi/CupboardModelTests.java
+
+![Third Static Code Analysis](Static%20Code%203.png)
+Caused by an empty file. One of many. This is happening because we haven’t done any styling yet, so it will naturally be fixed as we continue to develop the project.
+
 
 ## Testing
 > _This section will provide information about the testing performed
