@@ -3,11 +3,6 @@ geometry: margin=1in
 ---
 # PROJECT Design Documentation
 
-> _The following template provides the headings for your Design
-> Documentation.  As you edit each section make sure you remove these
-> commentary 'blockquotes'; the lines that start with a > character
-> and appear in the generated PDF in italics but do so only **after** all team members agree that the requirements for that section and current Sprint have been met. **Do not** delete future Sprint expectations._
-
 ## Team Information
 * Team name: TEAMNAME
 * Team members
@@ -16,23 +11,18 @@ geometry: margin=1in
   * Nick Yang
   * George Zhang
 
-## Executive Summary
 
+## Executive Summary
 The UFUND project is a website that allows people to donate items to specific causes. The platform is set up with a catalog of needs that users can browse through and choose from. Each need represents something that is required, and users can donate the items directly through the website. The goal is to create a streamlined way for people to donate by providing an easy-to-navigate site with clear, organized lists of what is needed.
 
-### Purpose
->  _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most
-> important user group and user goals._
 
-[Sprint 2] This project is a single page application meant to simulate
-a crowdfunding website for a charity cause of our choice. The website 
-will allow "helpers" to log in and purchase needs, and allow managers 
-to manage the needs in the system (add new ones, delete old ones, change 
-attributes)
+### Purpose
+**[Sprint 2]** This project is a single page application meant to simulate a crowdfunding website for a charity cause of our choice. The website  will allow "helpers" to log in and purchase needs, and allow managers  to manage the needs in the system (add new ones, delete old ones, change attributes)
+
+**[Sprint 4]** This project is a simple webapp with multiple connected pages for a crowdfunding application that connects helpers with charitable needs. In addition to logging in and funding needs, helpers can now sign up for an account through the application. U-fund Managers continue to manage the cupboard of needs and can organize needs into bundles.
+
 
 ### Glossary and Acronyms
-> _**[Sprint 2 & 4]** Provide a table of terms and acronyms._
-
 | Term | Definition |
 |------|------------|
 | SPA | Single Page |
@@ -45,25 +35,41 @@ attributes)
 
 This section describes the features of the application.
 
-> _In this section you do not need to be exhaustive and list every
-> story.  Focus on top-level features from the Vision document and
-> maybe Epics and critical Stories._
-
 ### Definition of MVP
-> _**[Sprint 2 & 4]** Provide a simple description of the Minimum Viable Product._
+**[Sprint 2]** Our MVP contains a single page application that presents the user with a login screen. If they log in as a helper, they can see and search a list of needs, along with adding/removing needs from their basket (which will  save if the user logs out and then back in). Furthermore, they can checkout needs. If the user chooses to log in as a manager, they can edit the attributes, find any needs, along with adding new needs or deleting old ones. 
 
-[Sprint 2] Our MVP contains a single page application that presents the user with
-a login screen. If they log in as a helper, they can see and search a list
-of needs, along with adding/removing needs from their basket (which will 
-save if the user logs out and then back in). Furthermore, they can checkout
-needs. If the user chooses to log in as a manager, they can edit the attributes
-of any needs, along with adding new needs or deleting old ones. 
+**[Sprint 4]** The Minimum Viable Product (MVP) is a web-based application that allows helpers to sign up, log in, view and search needs, organize them into bundles, and fund them through a funding basket. U-fund Managers can log in with a reserved admin account to manage the cupboard of needs by adding, editing, or removing them. All data persists through file storage, ensuring changes are saved between sessions.
+
 
 ### MVP Features
->  _**[Sprint 4]** Provide a list of top-level Epics and/or Stories of the MVP._
+**Sprint 4**
+- Update a need
+- Delete a single need
+- Get a single need
+- Get entire cupboard
+- Create a new need
+- Search for needs
+
+**Sprint 2**
+- Login
+- Logout
+- Funding basket
+- Data persistence
+- Checkout funding basket
+- See a list of needs
+
+**Sprint 3**
+- CSS/HTML on login page
+- Live update frontend
+- Enhancement: Bundles
+- Enhancement: Sign up
+- CSS/HTML on helper page
+- CSS/HTML on admin page
 
 ### Enhancements
-> _**[Sprint 4]** Describe what enhancements you have implemented for the project._
+**User Signup** – We added a signup feature that allows new users to create Helper accounts directly from the front-end. This improvement streamlines onboarding and makes the application more accessible by eliminating the need to manually create accounts in the backend or data files.
+
+**Bundles** – We introduced the ability for Admins to create and manage Bundles, which are collections of Needs they wish to fund. This enhancement simulates a shopping cart-like experience, enabling Helpers to add, review, and commit to funding multiple needs. Bundles are persisted to a file, allowing users to return to their selections even after logging out.
 
 
 ## Application Domain
@@ -72,17 +78,14 @@ This section describes the application domain.
 
 ![Domain Model](5E%20Domain%20Model.png)
 
-> _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You
-> can discuss the more important domain entities and their relationship
-> to each other._
+**[Sprint 2]** The most important aspects of this project are the needs, as they are the object which will be "purchased". Along with them is the cupboard, which will store a list of all the needs on the system. This is the basis of the system. From there, users can store needs in their funding basket as well, which will be saved to a file, so it will persist if they log out. The user types are also quite important. If a manager logs in, they can manage and edit the cupboard. The helper can only see and search a list of needs, but cannot actually edit them.
 
-[Sprint 2] The most important aspects of this project are the needs, as they are
-the object which will be "purchased". Along with them is the cupboard, which will
-store a list of all the needs on the system. This is the basis of the system. From
-there, users can store needs in their funding basket as well, which will be saved
-to a file, so it will persist if they log out. The user types are also quite important.
-If a manager logs in, they can manage and edit the cupboard. The helper can only
-see and search a list of needs, but cannot actually edit them.
+**[Sprint 4]** High-Level Domain Overview
+At this stage in the project, the system has evolved into a complete workflow between Helpers and Admins, centered around fulfilling Needs.
+- Needs remain the core object of the system. They represent items or resources that nonprofits require, with properties such as name, cost, quantity, and category.
+- The Cupboard stores all the active needs in the system. Admins can add, edit, or delete needs from the cupboard, while Helpers can view and browse through them.
+- Bundles allow Helpers to group one or more needs they wish to fund. This feature simulates a “shopping cart” and persists between sessions via file storage. Once a Admins creates a bundle, it’s tracked and contributes toward fulfilling needs in the cupboard.
+- Users are divided into two main roles: Admin, who manage the cupboard and oversee all needs, and Helpers, who can view and contribute toward needs via bundles. User authentication determines which role-specific actions are allowed.
 
 ## Architecture and Design
 
@@ -91,8 +94,6 @@ This section describes the application architecture.
 ### Summary
 
 The following Tiers/Layers model shows a high-level view of the webapp's architecture. 
-**NOTE**: detailed diagrams are required in later sections of this document.
-> _**[Sprint 1]** (Augment this diagram with your **own** rendition and representations of sample system classes, placing them into the appropriate M/V/VM (orange rectangle) tier section. Focus on what is currently required to support **Sprint 1 - Demo requirements**. Make sure to describe your design choices in the corresponding _**Tier Section**_ and also in the _**OO Design Principles**_ section below.)_
 
 ![The Tiers & Layers of the Architecture](architecture-tiers-and-layers.png)
 
@@ -131,32 +132,20 @@ This section describes the web interface flow; this is how the user views and in
  >* _Correct labeling of relationships with proper notation for the relationship type, multiplicities, and navigation information will be important._
  >* _Include other details such as attributes and method signatures that you think are needed to support the level of detail in your discussion._
 
+
 ### ViewModel Tier
-For Sprint 1, the ViewModel tier is supported by the CupboardController.java class. The CupboardController serves as the entry point for the client to interact with the application's data. Its primary purpose is to expose RESTful APIs that allow the front-end to retrieve, manipulate, and update data related to cupboards. The controller handles incoming HTTP requests, performs any necessary logic or transformations on the data, and then sends the appropriate responses back to the client
+For Sprint 1, the ViewModel tier is supported by the CupboardController.java class. The CupboardController serves as the entry point for the client to interact with the application's data. Its primary purpose is to expose RESTful APIs that allow the front-end to retrieve, manipulate, and update data related to cupboards. The controller handles incoming HTTP requests, performs any necessary logic or transformations on the data, and then sends the appropriate responses back to the 
 
-> _**[Sprint 4]** Provide a summary of this tier of your architecture. This
-> section will follow the same instructions that are given for the View
-> Tier above._
+The UserController manages RESTful APIs that handle user-related actions, such as authentication, registration, and retrieving user information. It acts as the main interface for front-end clients to interact with user data, ensuring requests are processed and responses are correctly returned.
 
-> _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
-> static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
-> 
-![Replace with your ViewModel Tier class diagram 1, etc.](model-placeholder.png)
+The BundleController.java class provides RESTful APIs for interacting with bundles, which represent grouped or packaged items (basically just several needs). It facilitates the creation, retrieval, and management of bundles, ensuring that relevant logic is executed and consistent data is returned to the front-end.
+
 
 ### Model Tier
-The Model layer includes Need.java, Cupboard.java, and User.java, which define the core data structures for the system. Need.java represents an individual need, containing attributes such as an ID, name, type, quantity, and cost. It serves as the foundation for tracking and managing specific needs within the system. Cupboard.java models a collection of needs, acting as a storage unit or inventory system that organizes multiple Need objects. It includes methods for adding, removing, and retrieving needs, ensuring efficient management of stored items. User.java represents a user in the system, with attributes like username, password, role (e.g., admin or helper), and a basket of needs. It provides functionality for managing user-specific data, such as adding or removing needs from their basket. Together, these classes form the backbone of the system’s data management, enabling clear organization and interaction between needs, cupboards, and users.
+The Model layer includes Need.java, Cupboard.java, and User.java, which define the core data structures for the system. Need.java represents an individual need, containing attributes such as an ID, name, type, quantity, and cost. It serves as the foundation for tracking and managing specific needs within the system. Cupboard.java models a collection of needs, acting as a storage unit or inventory system that organizes multiple Need objects. It includes methods for adding, removing, and retrieving needs, ensuring efficient management of stored items. User.java represents a user in the system, with attributes like username, password, role (e.g., admin or helper), and a basket of needs. It provides functionality for managing user-specific data, such as adding or removing needs from their basket. Bundle.java represents a bundle of needs in the system, which allows users to add multiple needs to their basket in a click of a button. Together, these classes form the backbone of the system’s data management, enabling clear organization and interaction between needs, cupboards, users, and bundles.
 
-> _**[Sprint 2, 3 & 4]** Provide a summary of this tier of your architecture. This
-> section will follow the same instructions that are given for the View
-> Tier above._
-
-> _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
-> static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
-> 
-![Replace with your Model Tier class diagram 1, etc.](model-placeholder.png)
 
 ## OO Design Principles
-
 The Single Responsibility Principle ensures that each class has a distinct and focused purpose. In our design, Need and Cupboard define the core data structures, NeedDAO and NeedFileDAO handle persistence, and CupboardController manages application logic. This separation allows for easier maintenance and modification, as changes to one aspect of the system do not affect unrelated functionality. This is also clearly demonstrated in the UI tier through classes like Basket and Cupboard, which focus exclusively on user interaction and display. The Basket class handles only the presentation of the user's basket contents and capturing input commands, while the Cupboard class manages solely the rendering of the cupboard's current state.
 
 The design follows Low Coupling by minimizing direct dependencies between classes. The use of NeedDAO as an interface ensures that changes to the underlying data storage mechanism have minimal impact on the rest of the system. This improves modularity and allows components to be developed and tested independently.
@@ -165,15 +154,9 @@ Our implementation adheres to Dependency Inversion by having higher-level module
 
 The Open/Closed Principle is reflected in my code through the NeedDAO interface. By defining a contract for persistence operations like createNeed, getNeed, and deleteNeed, I can extend the system by adding new implementations (e.g., NeedDatabaseDAO) without modifying existing classes like CupboardController or NeedFileDAO. For example, if I want to switch from file-based storage to a database, I can create a new NeedDatabaseDAO that implements NeedDAO.
 
-
-
-> _**[Sprint 2, 3 & 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
-
-> _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
-
 ## Static Code Analysis/Future Design Improvements
-src/.../ufundapi/CupboardModelTests.java
-“Add at least one assertion to this test case.”
+**src/.../ufundapi/CupboardModelTests.java**
+**Add at least one assertion to this test case.**
 
 In line 86 of CupboardModelTests.java, the testPrintNeeds() function doesn’t properly test the printNeeds() because it doesn’t have an assertion to compare the output to what it should be. The function being tested is being called but not checked if it matches an expected output.
 
@@ -182,21 +165,19 @@ In line 86 of CupboardModelTests.java, the testPrintNeeds() function doesn’t p
 This isn’t too much of an issue as stated by the comment, but it was labeled as our only issue of “Blocker” severity, but we can easily implement this in the future to take care of the issue. We could also redirect the System.out (to a PrintStream or something) so the assertion can compare the output strings properly.
 
 
-
-src/main/java/com/ufund/api/ufundapi/controller/UserController.java
-“Change this condition so that it does not always evaluate to "true””
+**src/main/java/com/ufund/api/ufundapi/controller/UserController.java**
+**“Change this condition so that it does not always evaluate to "true”**
 
 In line 86 of UserController.java, there is a fatal typo. Rather than checking if the basket is equivalent to true, we unintentionally set the basket to true (due to using “=” instead of “==”)
 ![Second Static Code Analysis](Static%20Code%202.png)
 This issue is quite drastic, as if an element does not exist, rather than returning HttpStatus.NOT_FOUND, it searches the system for a basket that does not exist, which will cause errors. To fix this, we would simply correct the typo. 
 
 
-“Unexpected empty source”
-src/test/java/com/ufund/api/ufundapi/CupboardModelTests.java
+**Unexpected empty source**
+**src/test/java/com/ufund/api/ufundapi/CupboardModelTests.java**
 
 ![Third Static Code Analysis](Static%20Code%203.png)
 Caused by an empty file. One of many. This is happening because we haven’t done any styling yet, so it will naturally be fixed as we continue to develop the project.
-
 
 ## Testing
 > _This section will provide information about the testing performed
