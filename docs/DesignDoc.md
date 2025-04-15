@@ -111,25 +111,22 @@ This section describes the web interface flow; this is how the user views and in
 
 Our UFUND web application has a clean, role-based interface that guides users through a straightforward navigation flow. Upon visiting the site, users are presented with a login page where they enter their username. Depending on the account type, they are redirected to either the Helper Home Page or the Admin Dashboard. Helpers can browse and filter available needs, view details, and contribute by adding needs/bundles, deleting needs, and checking out their needs. Admins have access to tools for managing needs, managing bundles, and overseeing the system. The design emphasizes ease of use, with consistent styling, simple forms, and clear buttons that instantly respond any user click and provides a smooth experience.
 
-> INSERT OVERALL CLASS DIAGRAM HERE
+![UML Class Diagram](UML_Class_Diagram.png)
 
 ### View Tier
-> _**[Sprint 4]** Provide a summary of the View Tier UI of your architecture.
-> Describe the types of components in the tier and describe their
-> responsibilities.  This should be a narrative description, i.e. it has
-> a flow or "story line" that the reader can follow._
+The View Tier in the Ufund application represents the user interface (UI) and is the primary point of interaction for users. It is designed to support two primary roles: Ufund Managers (Admins) and Helpers, each with distinct functionalities that are reflected in the UI.
 
-> _**[Sprint 4]** You must  provide at least **2 sequence diagrams** as is relevant to a particular aspects 
-> of the design that you are describing.  (**For example**, in a shopping experience application you might create a 
-> sequence diagram of a customer searching for an item and adding to their cart.)
-> As these can span multiple tiers, be sure to include an relevant HTTP requests from the client-side to the server-side 
-> to help illustrate the end-to-end flow._
+The LoginPage handles user authentication, where users (helpers or Ufund Managers) can log in using their credentials. The system ensures that Ufund Managers always log in using the reserved username "admin," while other usernames are designated for helpers. Once logged in, users are redirected to their respective homepages: customer page for helpers and admin page for Ufund Managers.
 
-> _**[Sprint 4]** To adequately show your system, you will need to present the **class diagrams** where relevant in your design. Some additional tips:_
- >* _Class diagrams only apply to the **ViewModel** and **Model** Tier_
->* _A single class diagram of the entire system will not be effective. You may start with one, but will be need to break it down into smaller sections to account for requirements of each of the Tier static models below._
- >* _Correct labeling of relationships with proper notation for the relationship type, multiplicities, and navigation information will be important._
- >* _Include other details such as attributes and method signatures that you think are needed to support the level of detail in your discussion._
+On the helper side, the page allows them to view a list of available needs in the cupboard, with the ability to search and filter the needs. The Needs List displays individual needs, which helpers can add or remove from their Funding Basket. Once the helper is ready, they can proceed to the Checkout process, committing all selected needs from their basket to the cupboard, updating the system’s data. The checkout process triggers a backend request to update the cupboard and mark needs as fulfilled.
+
+For Ufund Managers, the Admin page provides a comprehensive interface to add, edit, or remove needs from the cupboard, but they cannot interact with the funding basket or perform checkout actions.
+
+Enhancements to the system include a Signup which is implemented in the same page as the login (allowing helpers to register, with username uniqueness checks) and a Bundle that is in the admin page that the admin can edit/add/delete (which enables helpers to add predefined groups of needs to their basket in a single action). 
+
+The interaction flow within the View Tier spans multiple pages and requires backend communication to persist state. HTTP requests are made by the client-side to interact with the server, ensuring data such as cupboard needs and basket contents are updated accordingly.
+
+![Sequence Diagram](SequenceDiagram.png)
 
 
 ### ViewModel Tier
