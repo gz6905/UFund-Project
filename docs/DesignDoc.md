@@ -107,12 +107,11 @@ Both the ViewModel and Model are built using Java and Spring Framework. Details 
 
 
 ### Overview of User Interface
-
 This section describes the web interface flow; this is how the user views and interacts with the web application.
 
-> _Provide a summary of the application's user interface.  Describe, from the user's perspective, the flow of the pages/navigation in the web application.
->  (Add low-fidelity mockups prior to initiating your **[Sprint 2]**  work so you have a good idea of the user interactions.) Eventually replace with representative screen shots of your high-fidelity results as these become available and finally include future recommendations improvement recommendations for your **[Sprint 4]** )_
+Our UFUND web application has a clean, role-based interface that guides users through a straightforward navigation flow. Upon visiting the site, users are presented with a login page where they enter their username. Depending on the account type, they are redirected to either the Helper Home Page or the Admin Dashboard. Helpers can browse and filter available needs, view details, and contribute by adding needs/bundles, deleting needs, and checking out their needs. Admins have access to tools for managing needs, managing bundles, and overseeing the system. The design emphasizes ease of use, with consistent styling, simple forms, and clear buttons that instantly respond any user click and provides a smooth experience.
 
+> INSERT OVERALL CLASS DIAGRAM HERE
 
 ### View Tier
 > _**[Sprint 4]** Provide a summary of the View Tier UI of your architecture.
@@ -180,29 +179,23 @@ This issue is quite drastic, as if an element does not exist, rather than return
 Caused by an empty file. One of many. This is happening because we haven’t done any styling yet, so it will naturally be fixed as we continue to develop the project.
 
 ## Testing
-> _This section will provide information about the testing performed
-> and the results of the testing._
 
 ### Acceptance Testing
-> _**[Sprint 2 & 4]** Report on the number of user stories that have passed all their
-> acceptance criteria tests, the number that have some acceptance
-> criteria tests failing, and the number of user stories that
-> have not had any testing yet. Highlight the issues found during
-> acceptance testing and if there are any concerns._
+**[Sprint 2]** To date, we have had 14 user stories pass all acceptance criteria test.
+**[Sprint 4]** From Sprint 1 to Sprint 4, 21 user stories have passed all acceptance criteria. The presentation user story for Sprint 4 is in progress.
 
-[Sprint 2] To date, we have had 12 user stories pass all acceptance criteria test.
 
 ### Unit Testing and Code Coverage
-> _**[Sprint 4]** Discuss your unit testing strategy. Report on the code coverage
-> achieved from unit testing of the code base. Discuss the team's
-> coverage targets, why you selected those values, and how well your
-> code coverage met your targets._
+Our unit testing strategy focused on testing core backend functionality, particularly around need management, user authentication, and bundle operations. We prioritized testing the controller and model logic to ensure that critical features like adding/removing needs, logging in, and managing funding baskets work reliably.
 
->_**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
-> those._
+Our target was to achieve at least 90% code coverage, with extra attention given to classes that performed more important tasks beyond simple data holding such as controllers and data processing methods. We chose this target because it provided a good balance between ensuring confidence in our codebase and allowing flexibility with our time and resources. We met our target in most critical classes, but some utility or straightforward data classes were excluded from deep testing due to their simplicity. Overall, our tests caught several edge cases during development and helped reduce regressions when features were updated.
 
 ![Code Coverage for Sprint 2](CodeCoverage-S2.png)
 ![Code Coverage for Sprint 3](CodeCoverage-S3.png)
 
 ## Ongoing Rationale
->_**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
+**[2/6/25]** - decided on project theme of African Humanitarian Development
+**[2/10/25]** - CURL commands implemented
+**[3/17/25]** - frontend implemented for Sprint 2 demo requirements
+**[4/2/25]** - landing page fully implemented (login/signup authentication)
+**[4/8/25]** - complete project complete without bugs
