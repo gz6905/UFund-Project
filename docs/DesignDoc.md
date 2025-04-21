@@ -126,7 +126,11 @@ Enhancements to the system include a Signup which is implemented in the same pag
 
 The interaction flow within the View Tier spans multiple pages and requires backend communication to persist state. HTTP requests are made by the client-side to interact with the server, ensuring data such as cupboard needs and basket contents are updated accordingly.
 
-![Sequence Diagram](SequenceDiagram.png)
+### **Sequence Diagram for Adding Need to Basket**
+![Sequence Diagram 1 (add to basket)](SequenceDiagram1.png)
+
+### **Sequence Diagram for Adding Need to Bundle**
+![Sequence Diagram 2 (add to bundle)](SequenceDiagram2.png)
 
 
 ### ViewModel Tier
